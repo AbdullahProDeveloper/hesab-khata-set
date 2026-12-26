@@ -1,35 +1,1591 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#8f1832"><title>হালখাতা শপ</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap">
+<meta name="theme-color" content="#8f1832">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Smart Shop Pro — Ultimate</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f1;--card:#fff;--ink:#14262b;--mute:#5d7277;--line:#d3dedc;--red:#8f1832;--gold:#e9b949;color-scheme:light}
-:root[data-dark]{--bg:#0e181b;--card:#172529;--ink:#e7f0ee;--mute:#93a9ad;--line:#2b4045;--red:#b42a48;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px 'Hind Siliguri',sans-serif}
-header{background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;border-bottom:4px double var(--gold)}
-main{max-width:720px;margin:auto;padding:12px 12px 90px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;color:var(--mute);border:0;border-top:3px solid transparent;margin:0;border-radius:0;padding:10px 0}
-nav button.on{color:var(--ink);border-color:var(--red);font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
-.hero{background:var(--red);color:#fff;border:0}.hero b{display:block;font-size:2.4rem;color:var(--gold)}
-h2{font-size:1.1rem;margin:0 0 8px}
-input,select,button{font:inherit;width:100%;margin:4px 0;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{background:var(--red);color:#fff;font-weight:700;cursor:pointer}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-.row small{display:block;color:var(--mute)}.row button{width:auto;padding:4px 10px}.low{color:#d9480f;font-weight:700}
-@media(min-width:900px){nav{top:70px;right:auto;width:180px;flex-direction:column;justify-content:flex-start}main{margin-left:max(200px,calc(50% - 360px))}}
-header{position:sticky;top:0;z-index:2;font-size:1.15rem;box-shadow:0 2px 12px #0003}
-.card{box-shadow:0 4px 18px #14262b12}.hero{background:linear-gradient(135deg,var(--red),#4c0d1c);padding:22px}
-input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
-nav button::before{display:block;font-size:1.3rem;line-height:1.2}
-nav [data-tab=home]::before{content:"🏠"}nav [data-tab=sale]::before{content:"🛒"}nav [data-tab=stock]::before{content:"📦"}nav [data-tab=money]::before{content:"💰"}nav [data-tab=set]::before{content:"⚙️"}
-.bars{display:flex;gap:8px;align-items:flex-end;text-align:center}.bars div{flex:1}.bars i{display:block;background:var(--red);border-radius:6px 6px 0 0;min-height:3px}
-.over{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px}.over input,.over button{max-width:320px}.over video{width:100%;max-height:70vh}
-[hidden]{display:none}
-@media print{header,nav,main,.over{display:none}#print{display:block!important;color:#000}}
-</style></head><body>
-<header><b id="shop">হালখাতা শপ</b><span id="net" role="status"></span></header>
-<main id="view"></main><nav id="nav"></nav><div id="print" hidden></div>
-<script src="app.js"></script><script src="ext.js"></script></body></html>
+:root{
+  --bg:#eef2f1;--card:#fff;--ink:#14262b;--mute:#5d7277;--line:#d3dedc;
+  --red:#8f1832;--red-2:#4c0d1c;--gold:#e9b949;--ok:#1b7f4b;--warn:#d9480f;--info:#1d6fa5;
+  --radius:14px;--shadow:0 6px 24px #14262b14;color-scheme:light;
+  --safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom);
+}
+:root[data-dark]{
+  --bg:#0e181b;--card:#172529;--ink:#e7f0ee;--mute:#93a9ad;--line:#2b4045;
+  --red:#b42a48;--red-2:#6d1026;--gold:#f0c35a;--ok:#4cc38a;--warn:#ff8a5c;--info:#5ab0e0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hind Siliguri',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}
+.ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,var(--red),var(--red-2));color:#fff;padding:calc(12px + var(--safe-top)) 16px 12px;border-bottom:3px double var(--gold);box-shadow:0 2px 14px #0003}
+.topbar b{font-size:1.1rem;font-weight:700}
+.topbar .right{display:flex;gap:8px;align-items:center;font-size:.82rem}
+.topbar button{width:auto;background:#fff2;border:1px solid #fff3;color:#fff;padding:6px 10px;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer}
+#syncDot{width:8px;height:8px;border-radius:50%;background:#7dffb2;display:inline-block;margin-right:4px}
+#syncDot.pending{background:#f0c35a}
+#syncDot.offline{background:#ff8a5c}
+.shopSwitcher{background:#fff3;border:1px solid #fff3;color:#fff;padding:4px 8px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer}
+
+.shell{display:flex;min-height:calc(100vh - 60px)}
+.sidebar{width:230px;background:var(--card);border-right:1px solid var(--line);padding:12px 8px;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto}
+.sidebar button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);padding:11px 12px;border-radius:10px;font-weight:600;margin:2px 0;cursor:pointer;font-size:.9rem;transition:background .15s}
+.sidebar button:hover{background:var(--bg)}
+.sidebar button.on{background:var(--red);color:#fff}
+.main{flex:1;padding:16px;max-width:1100px;margin:0 auto;width:100%}
+@media (max-width:800px){
+  .sidebar{display:none}
+  .shell{display:block}
+  .main{padding:12px 12px calc(96px + var(--safe-bottom))}
+  .mobilenav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);z-index:30;padding-bottom:var(--safe-bottom);box-shadow:0 -4px 18px #14262b10;overflow-x:auto}
+  .mobilenav button{flex:1;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--mute);padding:8px 4px 6px;font-size:.68rem;font-weight:600;border-top:3px solid transparent;cursor:pointer}
+  .mobilenav button.on{color:var(--ink);border-color:var(--red)}
+}
+@media (min-width:801px){.mobilenav{display:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:var(--shadow);animation:cardIn .3s both}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:1.05rem;margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:8px}
+h2 .ico{color:var(--red)}
+input,select,textarea{width:100%;padding:11px 12px;margin:4px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #8f183222;outline:none}
+button{width:100%;padding:11px 14px;border-radius:10px;border:0;cursor:pointer;background:var(--red);color:#fff;font-weight:700;transition:transform .06s,filter .15s}
+button:hover{filter:brightness(1.06)}
+button:active{transform:scale(.985)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.sm{width:auto;padding:6px 12px;font-size:.85rem;border-radius:8px}
+button[disabled]{opacity:.55;cursor:not-allowed}
+label{font-size:.82rem;color:var(--mute);font-weight:600;display:block;margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row small{display:block;color:var(--mute);font-size:.8rem}
+.row button{width:auto;padding:4px 10px;font-size:.8rem;margin:0}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.tag.ok{color:var(--ok);border-color:#1b7f4b33;background:#1b7f4b14}
+.tag.warn{color:var(--warn);border-color:#d9480f33;background:#d9480f14}
+.tag.info{color:var(--info);border-color:#1d6fa533;background:#1d6fa514}
+.low{color:var(--warn);font-weight:700}
+.ok{color:var(--ok);font-weight:700}
+.mute{color:var(--mute)}
+.empty{text-align:center;padding:24px 8px;color:var(--mute)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat small{display:block;color:var(--mute);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.stat b{font-size:1.15rem;display:block;margin-top:2px}
+.stat.ok b{color:var(--ok)}
+.stat.warn b{color:var(--warn)}
+
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,var(--red),var(--red-2))}
+.auth .card{width:min(420px,100%);box-shadow:0 20px 60px #0006}
+.auth h1{font-size:1.4rem;margin:0 0 4px}
+.auth p{color:var(--mute);margin:0 0 16px;font-size:.9rem}
+.auth .tabs{display:flex;gap:4px;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:12px}
+.auth .tabs button{background:transparent;color:var(--mute);padding:8px;border-radius:8px;font-size:.85rem;font-weight:600}
+.auth .tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px #0001}
+
+#toasts{position:fixed;left:50%;bottom:calc(90px + var(--safe-bottom));transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px #0003;animation:toastIn .3s both;font-size:.9rem}
+.toast.out{animation:toastOut .25s both}
+.toast.ok{border-left-color:var(--ok)}
+.toast.err{border-left-color:var(--warn)}
+.toast.warn{border-left-color:var(--gold)}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+
+.loading{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-.3em}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bars{display:flex;gap:8px;align-items:flex-end;text-align:center;height:120px;padding-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:.72rem;color:var(--mute)}
+.bars i{display:block;background:linear-gradient(180deg,var(--red),var(--red-2));border-radius:6px 6px 0 0;min-height:3px;transition:height .4s}
+
+/* Camera scanner overlay */
+.cam-wrap{position:fixed;inset:0;background:#000;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cam-wrap video{width:100%;max-height:70vh;background:#000}
+.cam-frame{position:relative;width:min(80vw,400px);height:min(50vw,250px);border:3px solid var(--gold);border-radius:14px;margin-top:-200px;pointer-events:none;box-shadow:0 0 0 9999px #0009}
+.cam-frame::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#e9b949;animation:scanline 2s infinite}
+@keyframes scanline{0%,100%{top:10%}50%{top:90%}}
+.cam-close{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:#fff;color:#14262b;font-size:24px;border:0;cursor:pointer;z-index:2}
+.cam-hint{position:absolute;bottom:80px;color:#fff;font-size:.9rem;text-align:center;padding:0 20px}
+
+/* Modal for shop switcher, thermal options */
+.modal{position:fixed;inset:0;background:#0008;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal .card{width:min(520px,100%);max-height:90vh;overflow-y:auto;margin:0}
+
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Thermal receipt */
+.thermal{font-family:'Courier New',monospace;font-size:12px;width:58mm;padding:4mm;line-height:1.3}
+.thermal table{width:100%;border-collapse:collapse;font-size:12px}
+.thermal td{padding:2px 0;vertical-align:top}
+.thermal .center{text-align:center}
+.thermal .right{text-align:right}
+.thermal hr{border:0;border-top:1px dashed #000;margin:4px 0}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;inset:0;background:#fff;color:#000;padding:20px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.2 12.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 7H6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v2H5a2 2 0 0 0-2 2Z"/><path d="M3 9v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H5"/><circle cx="16.5" cy="14" r="1"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.4"/><path d="M17.5 13.5A6.5 6.5 0 0 1 22 20"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16M15 4v16"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 12h10"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v5H7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r=".8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 12 20.5a8.5 8.5 0 0 1-4-1L3 21Z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-0.5-2-1.5-2.5-2.5l1-1-1-2Z"/></symbol>
+</svg>
+
+<div id="app"></div>
+<div id="printArea"></div>
+<div id="toasts" aria-live="assertive"></div>
+
+<script>
+/* ============================================================
+   SMART SHOP PRO — ULTIMATE EDITION
+   Multi-shop · Camera Barcode · Thermal · WhatsApp/SMS
+   ============================================================ */
+
+const API_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+
+const cfg = JSON.parse(localStorage.getItem('cfg') || '{}');
+const saveCfg = () => localStorage.setItem('cfg', JSON.stringify(cfg));
+
+/* ============ INDEXEDDB ============ */
+let DB = null;
+
+function openDB(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('smartshop', 2);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      ['products','customers','suppliers','sales','purchases','expenses','cashTxn','notifications','users','queue','shops'].forEach(name => {
+        if (!db.objectStoreNames.contains(name)){
+          db.createObjectStore(name, { keyPath: 'id' });
+        }
+      });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function idbGetAll(store){
+  return new Promise((resolve, reject) => {
+    if (!DB) return resolve([]);
+    const tx = DB.transaction(store, 'readonly');
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+function idbPut(store, obj){
+  return new Promise((resolve, reject) => {
+    if (!DB) return resolve();
+    const tx = DB.transaction(store, 'readwrite');
+    tx.objectStore(store).put(obj);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+function idbPutMany(store, list){
+  return new Promise((resolve, reject) => {
+    if (!DB) return resolve();
+    const tx = DB.transaction(store, 'readwrite');
+    list.forEach(o => tx.objectStore(store).put(o));
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+function idbDelete(store, id){
+  return new Promise((resolve, reject) => {
+    if (!DB) return resolve();
+    const tx = DB.transaction(store, 'readwrite');
+    tx.objectStore(store).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+function idbClear(store){
+  return new Promise((resolve, reject) => {
+    if (!DB) return resolve();
+    const tx = DB.transaction(store, 'readwrite');
+    tx.objectStore(store).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/* ============ STATE ============ */
+const S = {
+  token: localStorage.getItem('token') || '',
+  user: JSON.parse(localStorage.getItem('user') || 'null'),
+  shopId: localStorage.getItem('shopId') || '',
+  shops: JSON.parse(localStorage.getItem('shops') || '[]'),
+  page: 'dashboard',
+  cart: [],
+  data: {
+    products: [], customers: [], suppliers: [],
+    sales: [], purchases: [], expenses: [], cashTxn: [],
+    notifications: [], shop: null
+  }
+};
+
+function setShopId(id){
+  S.shopId = id;
+  localStorage.setItem('shopId', id);
+}
+function setShops(list){
+  S.shops = list;
+  localStorage.setItem('shops', JSON.stringify(list));
+}
+
+/* ============ API ============ */
+async function api(action, payload = {}){
+  const body = { action, token: S.token, shopId: S.shopId, ...payload };
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(body)
+  }).then(r => r.json());
+  if (!res.ok){
+    if (res.code === 'unauthorized'){ logoutLocal(); throw new Error('সেশন শেষ'); }
+    throw new Error(res.error || 'API error');
+  }
+  return res.data;
+}
+
+/* ============ SYNC ============ */
+async function queueOp(action, payload){
+  const op = {
+    id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2,6),
+    action, payload, tries: 0, createdAt: Date.now()
+  };
+  await idbPut('queue', op);
+  updateSyncBadge();
+  if (navigator.onLine) syncNow();
+  return op;
+}
+
+async function getQueueCount(){ return (await idbGetAll('queue')).length; }
+
+async function updateSyncBadge(){
+  const count = await getQueueCount();
+  const dot = document.getElementById('syncDot');
+  const txt = document.getElementById('syncTxt');
+  if (!dot) return;
+  dot.className = '';
+  if (!navigator.onLine){ dot.classList.add('offline'); if (txt) txt.textContent = 'অফলাইন'; }
+  else if (count > 0){ dot.classList.add('pending'); if (txt) txt.textContent = 'সিঙ্ক ' + count; }
+  else if (txt) txt.textContent = 'অনলাইন';
+}
+
+async function refreshLocal(){
+  S.data.products = await idbGetAll('products');
+  S.data.customers = await idbGetAll('customers');
+  S.data.suppliers = await idbGetAll('suppliers');
+  S.data.sales = (await idbGetAll('sales')).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  S.data.purchases = (await idbGetAll('purchases')).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  S.data.expenses = (await idbGetAll('expenses')).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  S.data.cashTxn = (await idbGetAll('cashTxn')).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  S.data.notifications = (await idbGetAll('notifications')).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  S.data.shop = (await idbGetAll('shops')).find(s => s.id === S.shopId) || null;
+}
+
+let syncing = false;
+async function syncNow(silent = false){
+  if (syncing || !navigator.onLine || !S.token) return;
+  syncing = true;
+  updateSyncBadge();
+  try {
+    const queue = await idbGetAll('queue');
+    for (const op of queue){
+      try {
+        await api(op.action, op.payload);
+        await idbDelete('queue', op.id);
+      } catch (err){
+        op.tries = (op.tries || 0) + 1;
+        await idbPut('queue', op);
+        if (op.tries > 3) await idbDelete('queue', op.id);
+      }
+    }
+    const data = await api('sync.pull');
+    for (const key of ['products','customers','suppliers','sales','purchases','expenses','cashTxn','notifications']){
+      if (Array.isArray(data[key])){
+        await idbClear(key);
+        await idbPutMany(key, data[key]);
+      }
+    }
+    if (data.shop){ await idbPut('shops', data.shop); }
+    await refreshLocal();
+    updateSyncBadge();
+    if (!silent) toast('সিঙ্ক সফল', 'ok');
+    if (S.user) renderPage();
+  } catch (err){
+    console.warn('Sync failed:', err.message);
+    if (!silent) toast('সিঙ্ক ব্যর্থ: ' + err.message, 'err');
+  }
+  syncing = false;
+  updateSyncBadge();
+}
+
+/* ============ HELPERS ============ */
+const $ = id => document.getElementById(id);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const tk = n => '৳' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const uid = p => (p || 'R') + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const dayKey = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(d instanceof Date ? d : new Date(d));
+const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const fmtDate = ts => ts ? new Date(ts).toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka' }) : '';
+
+function toast(msg, type = 'info', ms = 3000){
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = msg;
+  $('toasts').append(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 260); }, ms);
+}
+
+function modal(html){
+  const m = document.createElement('div');
+  m.className = 'modal';
+  m.innerHTML = `<div class="card">${html}</div>`;
+  document.body.append(m);
+  m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+  return m;
+}
+
+/* ============ AUTH ============ */
+function logoutLocal(){
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  localStorage.removeItem('shopId');
+  localStorage.removeItem('shops');
+  S.token = ''; S.user = null; S.shopId = ''; S.shops = [];
+  renderAuth('login');
+}
+
+function renderAuth(mode = 'login'){
+  $('app').innerHTML = `
+  <div class="auth">
+    <div class="card">
+      <h1>Smart Shop Pro</h1>
+      <p>ছোট দোকানের সম্পূর্ণ হিসাব সিস্টেম</p>
+      <div class="tabs">
+        <button data-mode="login" class="${mode==='login'?'on':''}">লগইন</button>
+        <button data-mode="register" class="${mode==='register'?'on':''}">রেজিস্টার</button>
+      </div>
+      <form id="authForm">
+        ${mode === 'register' ? `
+          <label>ইউজারনেম</label>
+          <input name="username" required minlength="3" autocomplete="username">
+          <label>ইমেইল</label>
+          <input name="email" type="email" required autocomplete="email">
+          <label>মোবাইল</label>
+          <input name="phone" type="tel">
+          <label>দোকানের নাম</label>
+          <input name="shopName" placeholder="যেমন: রহিম স্টোর">
+        ` : `
+          <label>ইউজারনেম / ইমেইল</label>
+          <input name="username" required autocomplete="username">
+        `}
+        <label>পাসওয়ার্ড ${mode === 'register' ? '(৬+ অক্ষর)' : ''}</label>
+        <input name="password" type="password" required minlength="6"
+               autocomplete="${mode==='login'?'current-password':'new-password'}">
+        <button type="submit" style="margin-top:10px">
+          ${mode === 'login' ? 'লগইন' : 'রেজিস্টার'}
+        </button>
+      </form>
+      <p style="margin-top:12px;font-size:.8rem;text-align:center;color:var(--mute)">
+        ${navigator.onLine
+          ? '✅ প্রথমবার লগইন/রেজিস্টার অনলাইনে। এরপর অফলাইনেও চলবে।'
+          : '📴 অফলাইন — প্রথমবার ইন্টারনেট লাগবে।'}
+      </p>
+    </div>
+  </div>`;
+  $$('.tabs button').forEach(b => b.onclick = () => renderAuth(b.dataset.mode));
+  $('authForm').onsubmit = async e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.target));
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true;
+    if (!navigator.onLine){
+      toast('ইন্টারনেট নেই', 'warn', 5000);
+      btn.disabled = false;
+      return;
+    }
+    try {
+      if (mode === 'register'){
+        const r = await api('auth.register', fd);
+        if (r.token){
+          S.token = r.token; S.user = r.user; setShopId(r.shopId || '');
+          localStorage.setItem('token', r.token);
+          localStorage.setItem('user', JSON.stringify(r.user));
+          toast('স্বাগতম অ্যাডমিন!', 'ok');
+          await boot();
+        } else {
+          toast('রেজিস্ট্রেশন সফল — অনুমোদনের অপেক্ষা', 'ok', 5000);
+          renderAuth('login');
+        }
+      } else {
+        const r = await api('auth.login', fd);
+        S.token = r.token; S.user = r.user;
+        setShopId(r.user.defaultShopId || '');
+        localStorage.setItem('token', r.token);
+        localStorage.setItem('user', JSON.stringify(r.user));
+        toast('স্বাগতম ' + r.user.username, 'ok');
+        await boot();
+      }
+    } catch (x){
+      toast(x.message || 'ব্যর্থ', 'err', 4000);
+      btn.disabled = false;
+    }
+  };
+}
+
+/* ============ APP SHELL ============ */
+const MENU_ADMIN = [
+  ['dashboard','ড্যাশবোর্ড','home'],
+  ['sales','বিক্রি (POS)','cart'],
+  ['purchases','ক্রয়','box'],
+  ['stock','স্টক','box'],
+  ['expenses','খরচ','wallet'],
+  ['customers','কাস্টমার','users'],
+  ['due','বাকি','wallet'],
+  ['suppliers','সাপ্লায়ার','users'],
+  ['cashbox','ক্যাশবক্স','wallet'],
+  ['invoices','ইনভয়েস','sheet'],
+  ['reports','রিপোর্ট','sheet'],
+  ['barcode','বারকোড','scan'],
+  ['notifications','নোটিফিকেশন','info'],
+  ['shops','দোকান','shop'],
+  ['users','ইউজার','users'],
+  ['settings','সেটিংস','cog']
+];
+const MENU_USER = MENU_ADMIN.filter(([k]) => !['users','settings'].includes(k));
+
+function renderApp(){
+  const menu = S.user.role === 'admin' ? MENU_ADMIN : MENU_USER;
+  document.documentElement.toggleAttribute('data-dark', !!cfg.dark);
+  const shopName = S.data.shop?.name || 'Smart Shop Pro';
+  const shopOpts = S.shops.map(s => `<option value="${esc(s.id)}" ${s.id===S.shopId?'selected':''}>${esc(s.name)}</option>`).join('');
+  $('app').innerHTML = `
+  <div class="topbar">
+    <b>${esc(shopName)}</b>
+    <div class="right">
+      <span id="syncState"><span id="syncDot"></span><span id="syncTxt">অনলাইন</span></span>
+      ${S.shops.length > 1 ? `<select class="shopSwitcher" id="shopSwitch">${shopOpts}</select>` : ''}
+      <button data-act="dark">🌓</button>
+      <button data-act="sync">↻</button>
+      <button data-act="logout">লগআউট</button>
+    </div>
+  </div>
+  <div class="shell">
+    <aside class="sidebar">
+      ${menu.map(([k,l,i]) =>
+        `<button data-page="${k}" class="${k===S.page?'on':''}">${ico(i)}${l}</button>`).join('')}
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+  <nav class="mobilenav">
+    ${menu.slice(0,6).map(([k,l,i]) =>
+      `<button data-page="${k}" class="${k===S.page?'on':''}">${ico(i)}<span>${l}</span></button>`).join('')}
+  </nav>`;
+  updateSyncBadge();
+  const sw = $('shopSwitch');
+  if (sw) sw.onchange = e => {
+    setShopId(e.target.value);
+    // Clear local data, re-pull for new shop
+    Promise.all(['products','customers','suppliers','sales','purchases','expenses','cashTxn','notifications'].map(idbClear))
+      .then(() => { syncNow(true); renderApp(); });
+  };
+  renderPage();
+}
+
+function renderPage(){
+  const main = $('main');
+  if (!main) return;
+  main.innerHTML = '<div class="card"><span class="loading"></span> লোড হচ্ছে…</div>';
+  const pages = {
+    dashboard: pageDashboard, sales: pageSales, purchases: pagePurchases,
+    stock: pageStock, expenses: pageExpenses, customers: pageCustomers,
+    due: pageDue, suppliers: pageSuppliers, cashbox: pageCashbox,
+    invoices: pageInvoices, reports: pageReports, barcode: pageBarcode,
+    notifications: pageNotifications, shops: pageShops,
+    users: pageUsers, settings: pageSettings
+  };
+  Promise.resolve((pages[S.page] || pageDashboard)()).catch(x => {
+    main.innerHTML = `<div class="card"><div class="empty">${esc(x.message)}</div></div>`;
+  });
+}
+
+/* ============ GLOBAL CLICK ============ */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-page],[data-act]');
+  if (!t) return;
+  if (t.dataset.page){ S.page = t.dataset.page; renderApp(); return; }
+  if (t.dataset.act === 'logout'){
+    if (confirm('লগআউট করবেন?')){
+      try { await api('auth.logout'); } catch(_){}
+      logoutLocal();
+    }
+  }
+  if (t.dataset.act === 'dark'){ cfg.dark = !cfg.dark; saveCfg(); document.documentElement.toggleAttribute('data-dark', !!cfg.dark); }
+  if (t.dataset.act === 'sync') syncNow();
+});
+
+/* ============ CAMERA BARCODE SCANNER ============ */
+async function cameraScan(onFound){
+  if (!('BarcodeDetector' in window)){
+    toast('এই ডিভাইসে ক্যামেরা স্ক্যানার নেই — ম্যানুয়ালি লিখুন', 'warn', 4000);
+    return;
+  }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment' }
+    });
+  } catch {
+    toast('ক্যামেরা চালু হয়নি', 'err');
+    return;
+  }
+  const wrap = document.createElement('div');
+  wrap.className = 'cam-wrap';
+  wrap.innerHTML = `
+    <button class="cam-close" aria-label="বন্ধ">×</button>
+    <video autoplay playsinline muted></video>
+    <div class="cam-frame"></div>
+    <div class="cam-hint">বারকোডের দিকে তাক করুন…</div>`;
+  document.body.append(wrap);
+
+  const v = wrap.querySelector('video');
+  v.srcObject = stream;
+  const stop = () => {
+    stream.getTracks().forEach(t => t.stop());
+    wrap.remove();
+  };
+  wrap.querySelector('.cam-close').onclick = stop;
+
+  const det = new BarcodeDetector({
+    formats: ['ean_13','ean_8','code_128','code_39','qr_code','upc_a','upc_e','itf']
+  });
+  (async function loop(){
+    if (!wrap.isConnected) return;
+    try {
+      const codes = await det.detect(v);
+      if (codes.length){
+        stop();
+        onFound(codes[0].rawValue);
+        return;
+      }
+    } catch(_){}
+    setTimeout(loop, 200);
+  })();
+}
+
+/* ============ THERMAL RECEIPT ============ */
+function buildThermalHTML(sale, items, shop){
+  const width = cfg.receiptWidth || '58mm';
+  const shopName = shop?.name || cfg.shopName || 'Smart Shop';
+  const shopAddr = shop?.address || cfg.shopAddress || '';
+  const shopPhone = shop?.phone || cfg.shopPhone || '';
+  const footer = shop?.receiptFooter || cfg.receiptFooter || 'ধন্যবাদ! আবার আসবেন।';
+  const totalQty = items.reduce((n,i) => n + Number(i.qty || 0), 0);
+
+  return `<div class="thermal" style="width:${width}">
+    <div class="center">
+      <b style="font-size:14px">${esc(shopName)}</b><br>
+      ${shopAddr ? esc(shopAddr) + '<br>' : ''}
+      ${shopPhone ? '📞 ' + esc(shopPhone) : ''}
+    </div>
+    <hr>
+    <table>
+      <tr><td>ইনভয়েস:</td><td class="right"><b>${esc(sale.invoiceNo || '')}</b></td></tr>
+      <tr><td>তারিখ:</td><td class="right">${fmtDate(sale.createdAt)}</td></tr>
+      ${sale.customerName ? `<tr><td>কাস্টমার:</td><td class="right">${esc(sale.customerName)}</td></tr>` : ''}
+      ${sale.customerPhone ? `<tr><td>মোবাইল:</td><td class="right">${esc(sale.customerPhone)}</td></tr>` : ''}
+    </table>
+    <hr>
+    <table>
+      ${items.map(i => `
+        <tr><td colspan="2">${esc(i.name)}</td></tr>
+        <tr><td>${i.qty} × ${tk(i.price)}</td><td class="right">${tk(i.price * i.qty)}</td></tr>
+      `).join('')}
+    </table>
+    <hr>
+    <table>
+      <tr><td>উপমোট (${totalQty} টি)</td><td class="right">${tk(sale.subtotal)}</td></tr>
+      ${sale.discount ? `<tr><td>ছাড়</td><td class="right">-${tk(sale.discount)}</td></tr>` : ''}
+      <tr><td><b>মোট</b></td><td class="right"><b>${tk(sale.total)}</b></td></tr>
+      <tr><td>পরিশোধ (${esc(sale.paymentMethod)})</td><td class="right">${tk(sale.paid)}</td></tr>
+      ${sale.due ? `<tr><td><b>বাকি</b></td><td class="right"><b>${tk(sale.due)}</b></td></tr>` : ''}
+    </table>
+    <hr>
+    <div class="center">${esc(footer)}</div>
+  </div>`;
+}
+
+function printThermal(sale, items, shop){
+  $('printArea').innerHTML = buildThermalHTML(sale, items, shop);
+  window.print();
+}
+
+/* ============ PRINT INVOICE (A4 vs Thermal) ============ */
+function printInvoice(saleId){
+  const s = S.data.sales.find(x => x.id === saleId);
+  if (!s) return;
+  let items = [];
+  try { items = JSON.parse(s.itemsJson || '[]'); } catch(_){}
+  const shop = S.data.shop || { name: cfg.shopName };
+
+  // Ask user: Thermal or A4
+  const m = modal(`
+    <h2>রসিদ প্রিন্ট</h2>
+    <p class="mute">ইনভয়েস: ${esc(s.invoiceNo)}</p>
+    <button id="pThermal" style="margin-top:10px">${ico('print')}Thermal (58mm)</button>
+    <button id="pA4" class="ghost" style="margin-top:6px">${ico('print')}A4 ইনভয়েস</button>
+  `);
+  m.querySelector('#pThermal').onclick = () => { m.remove(); printThermal(s, items, shop); };
+  m.querySelector('#pA4').onclick = () => { m.remove(); printA4(s, items, shop); };
+}
+
+function printA4(s, items, shop){
+  const shopName = shop?.name || 'Smart Shop';
+  $('printArea').innerHTML = `
+    <div style="max-width:190mm;margin:auto;font-family:'Hind Siliguri',sans-serif">
+      <div style="border-bottom:2px solid #8f1832;padding-bottom:8px;margin-bottom:12px">
+        <h1 style="margin:0;color:#8f1832">${esc(shopName)}</h1>
+        <div>${esc(shop?.address || '')} ${shop?.phone ? '· ' + esc(shop.phone) : ''}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+        <div><b>ইনভয়েস:</b> ${esc(s.invoiceNo)}<br>
+             <b>তারিখ:</b> ${fmtDate(s.createdAt)}</div>
+        <div><b>কাস্টমার:</b> ${esc(s.customerName || '')}<br>
+             <b>মোবাইল:</b> ${esc(s.customerPhone || '')}</div>
+      </div>
+      <table style="width:100%;border-collapse:collapse">
+        <thead style="background:#f3f4f6"><tr>
+          <th style="text-align:left;padding:6px;border:1px solid #ddd">পণ্য</th>
+          <th style="padding:6px;border:1px solid #ddd">পরিমাণ</th>
+          <th style="padding:6px;border:1px solid #ddd">দর</th>
+          <th style="padding:6px;border:1px solid #ddd">মোট</th>
+        </tr></thead>
+        <tbody>
+          ${items.map(i => `<tr>
+            <td style="padding:6px;border:1px solid #ddd">${esc(i.name)}</td>
+            <td style="padding:6px;border:1px solid #ddd;text-align:center">${i.qty}</td>
+            <td style="padding:6px;border:1px solid #ddd;text-align:right">${tk(i.price)}</td>
+            <td style="padding:6px;border:1px solid #ddd;text-align:right">${tk(i.price * i.qty)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <div style="margin-top:12px;text-align:right;font-size:1.05em">
+        উপমোট: ${tk(s.subtotal)}<br>
+        ${s.discount ? 'ছাড়: ' + tk(s.discount) + '<br>' : ''}
+        <b style="font-size:1.3em">মোট: ${tk(s.total)}</b><br>
+        পরিশোধ (${esc(s.paymentMethod)}): ${tk(s.paid)}<br>
+        ${s.due ? '<b style="color:#d9480f">বাকি: ' + tk(s.due) + '</b>' : ''}
+      </div>
+      <p style="margin-top:20px;text-align:center;color:#5d7277">${esc(shop?.receiptFooter || 'ধন্যবাদ!')}</p>
+    </div>`;
+  window.print();
+}
+
+/* ============ PAGE: DASHBOARD ============ */
+function pageDashboard(){
+  const sales = S.data.sales || [];
+  const exp = S.data.expenses || [];
+  const todayKey = dayKey(new Date());
+  const yesterdayKey = dayKey(new Date(Date.now() - 864e5));
+
+  const salesOf = key => sales.filter(s => dayKey(s.createdAt) === key);
+  const sum = (a, k) => a.reduce((n, x) => n + Number(x[k] || 0), 0);
+  const calc = list => {
+    const cash = list.filter(s => s.paymentMethod === 'cash');
+    const credit = list.filter(s => s.paymentMethod === 'credit');
+    const mobile = list.filter(s => s.paymentMethod === 'mobile');
+    return {
+      total: sum(list, 'total'), cash: sum(cash,'total'),
+      credit: sum(credit,'total'), mobile: sum(mobile,'total'),
+      cogs: sum(list, 'cost')
+    };
+  };
+  const today = calc(salesOf(todayKey));
+  const yest = calc(salesOf(yesterdayKey));
+  const todayExp = exp.filter(e => dayKey(e.createdAt) === todayKey).reduce((n,e) => n + Number(e.amount||0), 0);
+  const totalDue = (S.data.customers||[]).reduce((n,c) => n + Number(c.totalDue||0), 0);
+  const low = (S.data.products||[]).filter(p => Number(p.stock||0) <= Number(p.minStock||0));
+
+  const days = [...Array(7)].map((_,i) => dayKey(new Date(Date.now() - (6-i)*864e5)));
+  const bars = days.map(d => salesOf(d).reduce((n,s) => n + Number(s.total||0), 0));
+  const maxBar = Math.max(...bars, 1);
+
+  $('main').innerHTML = `
+  <section class="card" style="background:linear-gradient(135deg,var(--red),var(--red-2));color:#fff;border:0;padding:22px">
+    <div style="opacity:.9;font-size:.9rem">আজকের বিক্রি</div>
+    <div style="font-size:2.3rem;font-weight:700;color:var(--gold);line-height:1.15;margin:4px 0">${tk(today.total)}</div>
+    <div style="opacity:.9;font-size:.9rem">লাভ: ${tk(today.total - today.cogs - todayExp)}</div>
+  </section>
+  <div class="card">
+    <h2>${ico('home')}আজকের হিসাব</h2>
+    <div class="grid">
+      <div class="stat"><small>নগদ</small><b>${tk(today.cash)}</b></div>
+      <div class="stat"><small>বাকি</small><b>${tk(today.credit)}</b></div>
+      <div class="stat"><small>মোবাইল</small><b>${tk(today.mobile)}</b></div>
+      <div class="stat"><small>খরচ</small><b>${tk(todayExp)}</b></div>
+      <div class="stat ok"><small>লাভ</small><b>${tk(today.total - today.cogs - todayExp)}</b></div>
+      <div class="stat warn"><small>মোট বাকি</small><b>${tk(totalDue)}</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>${ico('sheet')}গত ৭ দিন</h2>
+    <div class="bars">${bars.map((n,i) =>
+      `<div title="${tk(n)}"><i style="height:${Math.max(3, n/maxBar*100)}px"></i>${days[i].slice(8)}</div>`).join('')}</div>
+  </div>
+  <div class="card">
+    <h2>${ico('wallet')}গতকাল</h2>
+    <div class="grid">
+      <div class="stat"><small>বিক্রি</small><b>${tk(yest.total)}</b></div>
+      <div class="stat ok"><small>লাভ</small><b>${tk(yest.total - yest.cogs)}</b></div>
+    </div>
+  </div>
+  ${low.length ? `
+  <div class="card">
+    <h2>${ico('alert')}স্টক কম (${low.length})</h2>
+    ${low.map(p => `<div class="row"><span>${esc(p.name)}</span><span class="low">${p.stock}</span></div>`).join('')}
+  </div>` : ''}`;
+}
+
+/* ============ PAGE: SALES (POS + Camera) ============ */
+function pageSales(){
+  const products = S.data.products || [];
+  const customers = S.data.customers || [];
+  const hasCamera = 'BarcodeDetector' in window;
+
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('cart')}নতুন বিক্রি (POS)</h2>
+
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <input id="saleBarcode" placeholder="বারকোড স্ক্যান/লিখুন" style="flex:1">
+      ${hasCamera ? `<button type="button" class="sm" id="btnCam" style="width:auto">${ico('camera')}স্ক্যান</button>` : ''}
+    </div>
+
+    <label>পণ্য</label>
+    <select id="salePid">
+      ${products.filter(p => Number(p.stock||0) > 0).map(p =>
+        `<option value="${p.id}">${esc(p.name)} · ${tk(p.sellingPrice)} · স্টক ${p.stock}</option>`).join('')
+        || '<option value="">কোনো পণ্য নেই</option>'}
+    </select>
+    <label>পরিমাণ</label>
+    <input id="saleQty" type="number" value="1" min="1">
+    <button id="addCart" type="button">${ico('plus')}কার্টে যোগ</button>
+
+    <div id="cartView" style="margin-top:10px"></div>
+
+    <hr style="margin:14px 0;border:0;border-top:1px solid var(--line)">
+
+    <label>কাস্টমার নাম</label>
+    <input id="saleCust" list="dl-cust" placeholder="নাম">
+    <datalist id="dl-cust">${customers.map(c => `<option value="${esc(c.name)}">`).join('')}</datalist>
+    <label>মোবাইল</label><input id="salePhone" type="tel">
+    <label>পেমেন্ট</label>
+    <select id="saleMethod">
+      <option value="cash">নগদ</option>
+      <option value="credit">বাকি</option>
+      <option value="mobile">মোবাইল ব্যাংকিং</option>
+    </select>
+    <div id="mobileFields" hidden>
+      <label>প্রোভাইডার</label>
+      <select id="saleProvider"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Other</option></select>
+      <label>Txn ID</label><input id="saleTxn">
+    </div>
+    <label>ছাড় (৳)</label><input id="saleDisc" type="number" value="0" min="0">
+    <label>নোট</label><input id="saleNote">
+    <button id="completeSale" style="margin-top:10px">${ico('check')}বিক্রি সম্পন্ন করুন</button>
+  </div>
+
+  <div class="card">
+    <h2>${ico('sheet')}সাম্প্রতিক বিক্রি</h2>
+    ${(S.data.sales||[]).slice(0,20).map(s => `
+      <div class="row">
+        <span>${esc(s.invoiceNo||'')}<small>${esc(s.customerName||'')} · ${fmtDate(s.createdAt)}</small></span>
+        <span>${tk(s.total)} <button class="sm ghost" data-inv="${s.id}">${ico('print')}</button></span>
+      </div>`).join('') || '<div class="empty">কোনো বিক্রি নেই</div>'}
+  </div>`;
+
+  const renderCart = () => {
+    const sub = S.cart.reduce((n,c) => n + c.price*c.qty, 0);
+    $('cartView').innerHTML = S.cart.length
+      ? S.cart.map((c,i) =>
+        `<div class="row"><span>${esc(c.name)} × ${c.qty}<small>${tk(c.price)} × ${c.qty}</small></span>
+          <span>${tk(c.price*c.qty)} <button type="button" class="sm ghost" data-rm="${i}">×</button></span></div>`).join('')
+        + `<div class="row"><b>উপমোট</b><b>${tk(sub)}</b></div>`
+      : '<div class="empty">কার্ট খালি</div>';
+  };
+  renderCart();
+
+  const addToCart = (pid, qty = 1) => {
+    const p = products.find(x => x.id === pid);
+    if (!p) return toast('পণ্য নেই', 'err');
+    const ex = S.cart.find(c => c.productId === p.id);
+    const totalQty = (ex?.qty || 0) + qty;
+    if (totalQty > Number(p.stock||0)) return toast('স্টক নেই', 'err');
+    if (ex) ex.qty = totalQty;
+    else S.cart.push({
+      productId: p.id, name: p.name, qty,
+      price: Number(p.sellingPrice || 0),
+      cost: Number(p.purchasePrice || 0)
+    });
+    renderCart();
+    toast(p.name + ' যোগ হয়েছে', 'ok');
+  };
+
+  $('addCart').onclick = () => {
+    const p = products.find(x => x.id === $('salePid').value);
+    const qty = Number($('saleQty').value);
+    if (!p) return toast('পণ্য নেই', 'err');
+    if (!Number.isInteger(qty) || qty < 1) return toast('পরিমাণ ভুল', 'err');
+    addToCart(p.id, qty);
+  };
+
+  // Barcode input: Enter key
+  $('saleBarcode').onkeydown = e => {
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      const code = e.target.value.trim();
+      if (!code) return;
+      const p = products.find(x => x.barcode === code || x.code === code);
+      if (!p) return toast('পণ্য পাওয়া যায়নি: ' + code, 'err');
+      addToCart(p.id, 1);
+      e.target.value = '';
+    }
+  };
+
+  if (hasCamera){
+    $('btnCam').onclick = () => cameraScan(code => {
+      const p = products.find(x => x.barcode === code || x.code === code);
+      if (!p) return toast('পণ্য পাওয়া যায়নি: ' + code, 'err');
+      addToCart(p.id, 1);
+    });
+  }
+
+  $('cartView').onclick = e => {
+    const rm = e.target.dataset.rm;
+    if (rm !== undefined){ S.cart.splice(+rm, 1); renderCart(); }
+  };
+  $('saleMethod').onchange = e => { $('mobileFields').hidden = e.target.value !== 'mobile'; };
+
+  $('completeSale').onclick = async () => {
+    if (!S.cart.length) return toast('কার্ট খালি', 'err');
+    const method = $('saleMethod').value;
+    const custName = $('saleCust').value.trim();
+    const phone = $('salePhone').value.trim();
+    if (method !== 'cash' && !custName) return toast('কাস্টমার নাম দিন', 'err');
+    if (method === 'mobile' && !$('saleTxn').value.trim()) return toast('Txn ID দিন', 'err');
+
+    const subtotal = S.cart.reduce((n,c) => n + c.price*c.qty, 0);
+    const discount = Number($('saleDisc').value || 0);
+    if (discount > subtotal) return toast('ছাড় বেশি', 'err');
+    const total = subtotal - discount;
+    const cost = S.cart.reduce((n,c) => n + c.cost*c.qty, 0);
+    const invoiceNo = 'INV-' + dayKey(new Date()).replace(/-/g,'') + '-' + Math.floor(1000+Math.random()*9000);
+
+    const payload = {
+      items: S.cart.map(c => ({ productId: c.productId, qty: c.qty, price: c.price })),
+      paymentMethod: method,
+      customerName: custName,
+      customerPhone: phone,
+      provider: method === 'mobile' ? $('saleProvider').value : '',
+      txnId: method === 'mobile' ? $('saleTxn').value.trim() : '',
+      discount, note: $('saleNote').value.trim()
+    };
+
+    const btn = $('completeSale'); btn.disabled = true;
+    try {
+      if (navigator.onLine){
+        const r = await api('sales.create', payload);
+        toast('বিক্রি সেভ: ' + r.invoiceNo, 'ok');
+        // Thermal auto-print option
+        if (cfg.autoPrintThermal){
+          const sale = { ...r, customerName: custName, customerPhone: phone,
+            paymentMethod: method, subtotal, discount, total,
+            paid: method === 'cash' ? total : 0, due: method === 'cash' ? 0 : total,
+            itemsJson: JSON.stringify(r.items || payload.items), createdAt: new Date().toISOString() };
+          printThermal(sale, r.items || payload.items, S.data.shop);
+        }
+      } else {
+        await queueOp('sales.create', payload);
+        toast('অফলাইনে সেভ — অনলাইনে সিঙ্ক হবে', 'warn', 4000);
+      }
+      S.cart = []; renderCart();
+      $('saleCust').value = ''; $('salePhone').value = ''; $('saleTxn').value = '';
+      $('saleDisc').value = 0; $('saleNote').value = '';
+      if (navigator.onLine){ await syncNow(true); renderPage(); }
+    } catch (x){ toast('ব্যর্থ: ' + x.message, 'err'); }
+    btn.disabled = false;
+  };
+
+  $('main').addEventListener('click', e => {
+    const invId = e.target.dataset.inv;
+    if (invId) printInvoice(invId);
+  });
+}
+
+/* ============ PAGE: PURCHASES ============ */
+function pagePurchases(){
+  const products = S.data.products || [];
+  const suppliers = S.data.suppliers || [];
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('box')}নতুন ক্রয়</h2>
+    <label>সাপ্লায়ার</label>
+    <input id="purSup" list="dl-sup" placeholder="নাম">
+    <datalist id="dl-sup">${suppliers.map(s => `<option value="${esc(s.name)}">`).join('')}</datalist>
+    <label>পণ্য</label>
+    <select id="purPid">${products.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+    <label>পরিমাণ</label><input id="purQty" type="number" value="1" min="1">
+    <label>ক্রয়মূল্য</label><input id="purPrice" type="number" value="0" min="0">
+    <label>পরিশোধ</label><input id="purPaid" type="number" value="0" min="0">
+    <label>পেমেন্ট</label>
+    <select id="purMethod"><option value="cash">নগদ</option><option value="mobile">মোবাইল</option><option value="credit">বাকি</option></select>
+    <button id="purSave" style="margin-top:10px">${ico('check')}ক্রয় সেভ</button>
+  </div>
+  <div class="card">
+    <h2>${ico('sheet')}সাম্প্রতিক ক্রয়</h2>
+    ${(S.data.purchases||[]).slice(0,20).map(p => `
+      <div class="row"><span>${esc(p.invoiceNo||'')}<small>${esc(p.supplierName||'')} · ${fmtDate(p.createdAt)}</small></span>
+      <span>${tk(p.subtotal)}</span></div>`).join('') || '<div class="empty">কোনো ক্রয় নেই</div>'}
+  </div>`;
+
+  $('purSave').onclick = async () => {
+    const supName = $('purSup').value.trim();
+    const pid = $('purPid').value;
+    const qty = Number($('purQty').value);
+    const price = Number($('purPrice').value);
+    const paid = Number($('purPaid').value);
+    const method = $('purMethod').value;
+    if (!supName) return toast('সাপ্লায়ার দিন', 'err');
+    const payload = {
+      supplierName: supName,
+      items: [{ productId: pid, qty, price }],
+      paid, paymentMethod: method
+    };
+    try {
+      if (navigator.onLine){
+        await api('purchases.create', payload);
+        await syncNow(true);
+      } else await queueOp('purchases.create', payload);
+      toast('ক্রয় সেভ', 'ok');
+      $('purSup').value = ''; $('purQty').value = 1; $('purPrice').value = 0; $('purPaid').value = 0;
+      renderPage();
+    } catch (x){ toast(x.message, 'err'); }
+  };
+}
+
+/* ============ PAGE: STOCK ============ */
+function pageStock(){
+  const products = S.data.products || [];
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('plus')}নতুন পণ্য</h2>
+    <label>নাম</label><input id="pName">
+    <label>বারকোড</label><input id="pCode">
+    <label>বিক্রয়মূল্য</label><input id="pPrice" type="number" step="0.01" min="0">
+    <label>ক্রয়মূল্য</label><input id="pCost" type="number" step="0.01" min="0">
+    <label>সর্বনিম্ন স্টক</label><input id="pMin" type="number" value="5" min="0">
+    <button id="pSave" style="margin-top:10px">${ico('check')}সেভ</button>
+  </div>
+  <div class="card">
+    <h2>${ico('box')}পণ্য (${products.length})</h2>
+    <input id="pSearch" placeholder="খুঁজুন...">
+    <div id="pList">${products.map(renderProductRow).join('') || '<div class="empty">কোনো পণ্য নেই</div>'}</div>
+  </div>`;
+
+  $('pSearch').oninput = e => {
+    const q = e.target.value.toLowerCase();
+    $('pList').innerHTML = products.filter(p =>
+      (p.name||'').toLowerCase().includes(q) || (p.barcode||'').toLowerCase().includes(q))
+      .map(renderProductRow).join('') || '<div class="empty">পাওয়া যায়নি</div>';
+  };
+
+  $('pSave').onclick = async () => {
+    const payload = {
+      name: $('pName').value.trim(),
+      barcode: $('pCode').value.trim(),
+      sellingPrice: Number($('pPrice').value),
+      purchasePrice: Number($('pCost').value),
+      minStock: Number($('pMin').value)
+    };
+    if (!payload.name) return toast('নাম দিন', 'err');
+    if (payload.sellingPrice <= 0) return toast('দাম দিন', 'err');
+    try {
+      if (navigator.onLine){
+        await api('products.save', payload);
+        await syncNow(true);
+      } else await queueOp('products.save', payload);
+      toast('সেভ', 'ok');
+      $('pName').value = ''; $('pCode').value = ''; $('pPrice').value = ''; $('pCost').value = '';
+      renderPage();
+    } catch (x){ toast(x.message, 'err'); }
+  };
+}
+
+function renderProductRow(p){
+  return `<div class="row">
+    <span>${esc(p.name)}<small>${tk(p.sellingPrice)} ${p.barcode ? '· ' + esc(p.barcode) : ''}</small></span>
+    <span class="${Number(p.stock||0) <= Number(p.minStock||0) ? 'low' : ''}">${p.stock||0}</span>
+  </div>`;
+}
+
+/* ============ PAGE: EXPENSES ============ */
+function pageExpenses(){
+  const list = S.data.expenses || [];
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('plus')}নতুন খরচ</h2>
+    <label>বিবরণ</label><input id="exTitle">
+    <label>ক্যাটাগরি</label>
+    <select id="exCat">
+      <option>দোকান ভাড়া</option><option>বিদ্যুৎ</option><option>ইন্টারনেট</option>
+      <option>পরিবহন</option><option>বেতন</option><option>খাবার</option>
+      <option>মেরামত</option><option>অন্যান্য</option>
+    </select>
+    <label>পরিমাণ</label><input id="exAmount" type="number" step="0.01" min="0">
+    <label>পেমেন্ট</label>
+    <select id="exMethod"><option value="cash">নগদ</option><option value="mobile">মোবাইল</option></select>
+    <label>বিবরণ</label><textarea id="exDesc" rows="2"></textarea>
+    <button id="exSave" style="margin-top:10px">${ico('check')}সেভ</button>
+  </div>
+  <div class="card">
+    <h2>${ico('wallet')}সাম্প্রতিক খরচ</h2>
+    ${list.slice(0,30).map(e => `
+      <div class="row"><span>${esc(e.title)}<small>${esc(e.category)} · ${fmtDate(e.createdAt)}</small></span>
+      <span>${tk(e.amount)}</span></div>`).join('') || '<div class="empty">কোনো খরচ নেই</div>'}
+  </div>`;
+
+  $('exSave').onclick = async () => {
+    const payload = {
+      title: $('exTitle').value.trim(),
+      category: $('exCat').value,
+      amount: Number($('exAmount').value),
+      paymentMethod: $('exMethod').value,
+      description: $('exDesc').value.trim()
+    };
+    if (!payload.title) return toast('বিবরণ দিন', 'err');
+    if (payload.amount <= 0) return toast('পরিমাণ দিন', 'err');
+    try {
+      if (navigator.onLine){ await api('expenses.create', payload); await syncNow(true); }
+      else await queueOp('expenses.create', payload);
+      toast('সেভ', 'ok');
+      $('exTitle').value = ''; $('exAmount').value = ''; $('exDesc').value = '';
+      renderPage();
+    } catch (x){ toast(x.message, 'err'); }
+  };
+}
+
+/* ============ PAGE: CUSTOMERS ============ */
+function pageCustomers(){
+  const list = S.data.customers || [];
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('plus')}নতুন কাস্টমার</h2>
+    <label>নাম</label><input id="cName">
+    <label>মোবাইল</label><input id="cPhone" type="tel">
+    <label>ঠিকানা</label><input id="cAddress">
+    <button id="cSave" style="margin-top:10px">${ico('check')}সেভ</button>
+  </div>
+  <div class="card">
+    <h2>${ico('users')}কাস্টমার (${list.length})</h2>
+    ${list.map(c => `
+      <div class="row">
+        <span>${esc(c.name)}<small>${esc(c.phone||'')}${Number(c.totalDue||0) ? ' · বাকি ' + tk(c.totalDue) : ''}</small></span>
+        ${Number(c.totalDue||0) ? `<span class="tag warn">${tk(c.totalDue)}</span>` : ''}
+      </div>`).join('') || '<div class="empty">কোনো কাস্টমার নেই</div>'}
+  </div>`;
+
+  $('cSave').onclick = async () => {
+    const payload = {
+      name: $('cName').value.trim(),
+      phone: $('cPhone').value.trim(),
+      address: $('cAddress').value.trim()
+    };
+    if (!payload.name) return toast('নাম দিন', 'err');
+    try {
+      if (navigator.onLine){ await api('customers.save', payload); await syncNow(true); }
+      else await queueOp('customers.save', payload);
+      toast('সেভ', 'ok');
+      $('cName').value = ''; $('cPhone').value = ''; $('cAddress').value = '';
+      renderPage();
+    } catch (x){ toast(x.message, 'err'); }
+  };
+}
+
+/* ============ PAGE: DUE ============ */
+function pageDue(){
+  const list = (S.data.customers || []).filter(c => Number(c.totalDue||0) > 0);
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('wallet')}বাকি (${list.length})</h2>
+    ${list.map(c => `
+      <div class="row">
+        <span>${esc(c.name)}<small>${esc(c.phone||'')}</small></span>
+        <span>
+          <span class="tag warn">${tk(c.totalDue)}</span>
+          <button class="sm" data-pay="${c.id}">জমা</button>
+          ${c.phone ? `<button class="sm ghost" data-wa="${c.id}">${ico('whatsapp')}</button>` : ''}
+        </span>
+      </div>`).join('') || '<div class="empty">কোনো বাকি নেই</div>'}
+  </div>`;
+
+  $('main').onclick = async e => {
+    const cid = e.target.dataset.pay;
+    const wa = e.target.dataset.wa;
+    if (cid){
+      const c = list.find(x => x.id === cid);
+      const amt = Number(prompt(`কত টাকা জমা? (বাকি ${tk(c.totalDue)})`));
+      if (!amt || amt <= 0 || amt > Number(c.totalDue)) return toast('ভুল পরিমাণ', 'err');
+      try {
+        if (navigator.onLine){ await api('customers.pay', { customerId: cid, amount: amt }); await syncNow(true); }
+        else await queueOp('customers.pay', { customerId: cid, amount: amt });
+        toast('জমা সফল', 'ok');
+        renderPage();
+      } catch (x){ toast(x.message, 'err'); }
+    }
+    if (wa){
+      const c = list.find(x => x.id === wa);
+      const msg = `প্রিয় ${c.name}, আপনার কাছে ৳${c.totalDue} বাকি আছে। ধন্যবাদ।`;
+      const phone = String(c.phone).replace(/[^\d]/g,'');
+      const waPhone = phone.startsWith('0') ? '880' + phone.slice(1) : phone;
+      window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  };
+}
+
+/* ============ PAGE: SUPPLIERS ============ */
+function pageSuppliers(){
+  const list = S.data.suppliers || [];
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('plus')}নতুন সাপ্লায়ার</h2>
+    <label>নাম</label><input id="sName">
+    <label>মোবাইল</label><input id="sPhone" type="tel">
+    <label>ঠিকানা</label><input id="sAddress">
+    <button id="sSave" style="margin-top:10px">${ico('check')}সেভ</button>
+  </div>
+  <div class="card">
+    <h2>${ico('users')}সাপ্লায়ার (${list.length})</h2>
+    ${list.map(s => `
+      <div class="row">
+        <span>${esc(s.name)}<small>${esc(s.phone||'')}${Number(s.totalDue||0) ? ' · বাকি ' + tk(s.totalDue) : ''}</small></span>
+        ${Number(s.totalDue||0) ? `<span class="tag warn">${tk(s.totalDue)}</span>` : ''}
+      </div>`).join('') || '<div class="empty">কোনো সাপ্লায়ার নেই</div>'}
+  </div>`;
+
+  $('sSave').onclick = async () => {
+    const payload = {
+      name: $('sName').value.trim(),
+      phone: $('sPhone').value.trim(),
+      address: $('sAddress').value.trim()
+    };
+    if (!payload.name) return toast('নাম দিন', 'err');
+    try {
+      if (navigator.onLine){ await api('suppliers.save', payload); await syncNow(true); }
+      else await queueOp('suppliers.save', payload);
+      toast('সেভ', 'ok');
+      $('sName').value = ''; $('sPhone').value = ''; $('sAddress').value = '';
+      renderPage();
+    } catch (x){ toast(x.message, 'err'); }
+  };
+}
+
+/* ============ PAGE: CASHBOX ============ */
+function pageCashbox(){
+  const txns = S.data.cashTxn || [];
+  const today = dayKey(new Date());
+  const todayTxns = txns.filter(t => dayKey(t.createdAt) === today);
+  const inSum = todayTxns.filter(t => t.type === 'in').reduce((n,t) => n + Number(t.amount||0), 0);
+  const outSum = todayTxns.filter(t => t.type === 'out').reduce((n,t) => n + Number(t.amount||0), 0);
+  const opening = Number(cfg.cashOpening || 0);
+
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('wallet')}আজকের ক্যাশবক্স (${today})</h2>
+    <div class="grid">
+      <div class="stat"><small>ওপেনিং</small><b>${tk(opening)}</b></div>
+      <div class="stat ok"><small>জমা</small><b>${tk(inSum)}</b></div>
+      <div class="stat warn"><small>বের</small><b>${tk(outSum)}</b></div>
+      <div class="stat"><small>ব্যালেন্স</small><b>${tk(opening + inSum - outSum)}</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>${ico('plus')}ম্যানুয়াল ক্যাশ</h2>
+    <label>ধরন</label>
+    <select id="cbType">
+      <option value="in">ক্যাশে রাখলাম</option>
+      <option value="out">ক্যাশ থেকে তুললাম</option>
+    </select>
+    <label>পরিমাণ</label><input id="cbAmount" type="number" step="0.01" min="0">
+    <label>কারণ</label><input id="cbNote">
+    <button id="cbSave" style="margin-top:10px">${ico('check')}সেভ</button>
+  </div>
+  <div class="card">
+    <h2>${ico('sheet')}আজকের লেনদেন</h2>
+    ${todayTxns.map(t => `
+      <div class="row">
+        <span>${t.type === 'in' ? '➕' : '➖'} ${esc(t.note || '')}<small>${fmtDate(t.createdAt)}</small></span>
+        <span class="${t.type === 'in' ? 'ok' : 'low'}">${t.type === 'in' ? '+' : '-'}${tk(t.amount)}</span>
+      </div>`).join('') || '<div class="empty">আজ কোনো লেনদেন নেই</div>'}
+  </div>`;
+
+  $('cbSave').onclick = async () => {
+    const payload = {
+      type: $('cbType').value,
+      amount: Number($('cbAmount').value),
+      note: $('cbNote').value.trim() || ($('cbType').value === 'in' ? 'ক্যাশ জমা' : 'ক্যাশ উত্তোলন')
+    };
+    if (!(payload.amount > 0)) return toast('পরিমাণ দিন', 'err');
+    try {
+      if (navigator.onLine){ await api('cash.create', payload); await syncNow(true); }
+      else await queueOp('cash.create', payload);
+      toast('সেভ', 'ok');
+      $('cbAmount').value = ''; $('cbNote').value = '';
+      renderPage();
+    } catch (x){ toast(x.message, 'err'); }
+  };
+}
+
+/* ============ PAGE: INVOICES ============ */
+function pageInvoices(){
+  const list = (S.data.sales || []).slice(0, 50);
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('sheet')}ইনভয়েস</h2>
+    ${list.map(s => `
+      <div class="row">
+        <span>${esc(s.invoiceNo||'')}<small>${esc(s.customerName||'')} · ${fmtDate(s.createdAt)}</small></span>
+        <span>${tk(s.total)} <button class="sm ghost" data-inv="${s.id}">${ico('print')}</button></span>
+      </div>`).join('') || '<div class="empty">কোনো ইনভয়েস নেই</div>'}
+  </div>`;
+  $('main').onclick = e => { if (e.target.dataset.inv) printInvoice(e.target.dataset.inv); };
+}
+
+/* ============ PAGE: REPORTS ============ */
+function pageReports(){
+  const sales = S.data.sales || [];
+  const exp = S.data.expenses || [];
+  const perf = {};
+  sales.forEach(s => {
+    let items = [];
+    try { items = JSON.parse(s.itemsJson || '[]'); } catch(_){}
+    items.forEach(i => {
+      perf[i.productId] = perf[i.productId] || { name: i.name, qty: 0, revenue: 0 };
+      perf[i.productId].qty += Number(i.qty || 0);
+      perf[i.productId].revenue += Number(i.price || 0) * Number(i.qty || 0);
+    });
+  });
+  const top = Object.values(perf).sort((a,b) => b.revenue - a.revenue).slice(0, 10);
+  const totalSales = sales.reduce((n,s) => n + Number(s.total||0), 0);
+  const totalExp = exp.reduce((n,e) => n + Number(e.amount||0), 0);
+  const totalCost = sales.reduce((n,s) => n + Number(s.cost||0), 0);
+
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('sheet')}সারসংক্ষেপ</h2>
+    <div class="grid">
+      <div class="stat"><small>মোট বিক্রি</small><b>${tk(totalSales)}</b></div>
+      <div class="stat"><small>মোট খরচ</small><b>${tk(totalExp)}</b></div>
+      <div class="stat ok"><small>মোট লাভ</small><b>${tk(totalSales - totalCost - totalExp)}</b></div>
+      <div class="stat"><small>পণ্য সংখ্যা</small><b>${(S.data.products||[]).length}</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>${ico('box')}টপ প্রোডাক্ট</h2>
+    ${top.map((p,i) => `
+      <div class="row"><span>${i+1}. ${esc(p.name)}</span>
+      <span>${p.qty} টি · ${tk(p.revenue)}</span></div>`).join('') || '<div class="empty">ডেটা নেই</div>'}
+  </div>`;
+}
+
+/* ============ PAGE: BARCODE ============ */
+function pageBarcode(){
+  const hasCamera = 'BarcodeDetector' in window;
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('scan')}বারকোড দিয়ে খুঁজুন</h2>
+    <label>বারকোড</label>
+    <input id="bcInput" placeholder="বারকোড লিখুন বা স্ক্যান করুন" autofocus>
+    <div style="display:flex;gap:6px">
+      <button id="bcFind" style="flex:1">${ico('scan')}খুঁজুন</button>
+      ${hasCamera ? `<button id="bcCam" style="flex:1">${ico('camera')}স্ক্যান</button>` : ''}
+    </div>
+    <div id="bcResult" style="margin-top:12px"></div>
+  </div>`;
+  const lookup = code => {
+    const p = (S.data.products||[]).find(x => x.barcode === code || x.code === code);
+    $('bcResult').innerHTML = p ? `
+      <div class="card" style="background:var(--bg)">
+        <b>${esc(p.name)}</b><br>
+        দাম: ${tk(p.sellingPrice)} · স্টক: ${p.stock} · বারকোড: ${esc(p.barcode||'')}
+      </div>` : '<div class="empty">পাওয়া যায়নি</div>';
+  };
+  $('bcFind').onclick = () => lookup($('bcInput').value.trim());
+  $('bcInput').onkeydown = e => { if (e.key === 'Enter') lookup(e.target.value.trim()); };
+  if (hasCamera) $('bcCam').onclick = () => cameraScan(lookup);
+}
+
+/* ============ PAGE: NOTIFICATIONS ============ */
+function pageNotifications(){
+  const list = S.data.notifications || [];
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('info')}নোটিফিকেশন</h2>
+    ${list.map(n => `
+      <div class="row">
+        <span>${esc(n.title||'')}<small>${esc(n.message||'')} · ${fmtDate(n.createdAt)}</small></span>
+        ${n.read ? '' : '<span class="tag warn">নতুন</span>'}
+      </div>`).join('') || '<div class="empty">কোনো নোটিফিকেশন নেই</div>'}
+  </div>`;
+}
+
+/* ============ PAGE: SHOPS (Multi-shop) ============ */
+function pageShops(){
+  const shops = S.shops || [];
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('shop')}আমার দোকান (${shops.length})</h2>
+    ${shops.map(s => `
+      <div class="row">
+        <span>${esc(s.name)}<small>রোল: ${esc(s.role)} ${s.id === S.shopId ? '· সক্রিয়' : ''}</small></span>
+        <span>
+          ${s.id !== S.shopId ? `<button class="sm ghost" data-switch="${s.id}">সুইচ</button>` : '<span class="tag ok">সক্রিয়</span>'}
+        </span>
+      </div>`).join('') || '<div class="empty">কোনো দোকান নেই</div>'}
+  </div>
+  <div class="card">
+    <h2>${ico('plus')}নতুন দোকান</h2>
+    <label>দোকানের নাম</label><input id="shName">
+    <label>ঠিকানা</label><input id="shAddress">
+    <label>মোবাইল</label><input id="shPhone" type="tel">
+    <label>রসিদ ফুটার</label><input id="shFooter" value="ধন্যবাদ! আবার আসবেন।">
+    <button id="shSave" style="margin-top:10px">${ico('check')}তৈরি করুন</button>
+  </div>
+  <div class="card">
+    <h2>${ico('users')}মেম্বার ইনভাইট</h2>
+    <label>ইউজারনেম</label><input id="invUser" placeholder="ইউজারনেম">
+    <label>রোল</label>
+    <select id="invRole">
+      <option value="staff">Staff</option>
+      <option value="manager">Manager</option>
+    </select>
+    <button id="invSave" style="margin-top:10px">${ico('plus')}যোগ করুন</button>
+  </div>`;
+
+  $('shSave').onclick = async () => {
+    const payload = {
+      name: $('shName').value.trim(),
+      address: $('shAddress').value.trim(),
+      phone: $('shPhone').value.trim(),
+      receiptFooter: $('shFooter').value.trim()
+    };
+    if (!payload.name) return toast('নাম দিন', 'err');
+    try {
+      const shop = await api('shops.save', payload);
+      toast('দোকান তৈরি হয়েছে', 'ok');
+      const me = await api('auth.me');
+      setShops(me.shops);
+      setShopId(shop.id);
+      renderApp();
+    } catch (x){ toast(x.message, 'err'); }
+  };
+  $('invSave').onclick = async () => {
+    try {
+      await api('shops.invite', {
+        shopId: S.shopId,
+        username: $('invUser').value.trim(),
+        role: $('invRole').value
+      });
+      toast('মেম্বার যোগ হয়েছে', 'ok');
+      $('invUser').value = '';
+    } catch (x){ toast(x.message, 'err'); }
+  };
+  $('main').onclick = e => {
+    const sid = e.target.dataset.switch;
+    if (sid){
+      setShopId(sid);
+      Promise.all(['products','customers','suppliers','sales','purchases','expenses','cashTxn','notifications'].map(idbClear))
+        .then(() => { syncNow(true); renderApp(); });
+    }
+  };
+}
+
+/* ============ PAGE: USERS ============ */
+function pageUsers(){
+  if (S.user.role !== 'admin'){
+    $('main').innerHTML = '<div class="card"><div class="empty">শুধু অ্যাডমিনের জন্য</div></div>';
+    return;
+  }
+  $('main').innerHTML = '<div class="card"><span class="loading"></span> লোড হচ্ছে…</div>';
+  (async () => {
+    try {
+      const list = await api('admin.users');
+      $('main').innerHTML = `
+      <div class="card">
+        <h2>${ico('users')}ইউজার (${list.length})</h2>
+        ${list.map(u => `
+          <div class="row">
+            <span>${esc(u.username)}<small>${esc(u.email)} · ${esc(u.role)}</small></span>
+            <span>
+              <span class="tag ${u.status==='active'?'ok':u.status==='pending'?'warn':''}">${esc(u.status)}</span>
+              ${u.status === 'pending' ? `<button class="sm" data-approve="${u.id}">অনুমোদন</button>` : ''}
+              ${u.status === 'active' && u.role !== 'admin' ? `<button class="sm ghost" data-suspend="${u.id}">সাসপেন্ড</button>` : ''}
+            </span>
+          </div>`).join('')}
+      </div>`;
+      $('main').onclick = async e => {
+        const ap = e.target.dataset.approve, su = e.target.dataset.suspend;
+        try {
+          if (ap){ await api('admin.setStatus', { id: ap, status: 'active' }); toast('অনুমোদিত', 'ok'); pageUsers(); }
+          if (su){ await api('admin.setStatus', { id: su, status: 'suspended' }); toast('সাসপেন্ডেড', 'ok'); pageUsers(); }
+        } catch (x){ toast(x.message, 'err'); }
+      };
+    } catch (x){
+      $('main').innerHTML = `<div class="card"><div class="empty">${esc(x.message)}</div></div>`;
+    }
+  })();
+}
+
+/* ============ PAGE: SETTINGS ============ */
+function pageSettings(){
+  const hasCam = 'BarcodeDetector' in window;
+  $('main').innerHTML = `
+  <div class="card">
+    <h2>${ico('cog')}দোকানের সেটিংস</h2>
+    <label>দোকানের নাম</label>
+    <input id="shopName" value="${esc(S.data.shop?.name || cfg.shopName || 'Smart Shop')}">
+    <label>ঠিকানা</label>
+    <input id="shopAddress" value="${esc(S.data.shop?.address || cfg.shopAddress || '')}">
+    <label>মোবাইল</label>
+    <input id="shopPhone" value="${esc(S.data.shop?.phone || cfg.shopPhone || '')}">
+    <label>রসিদ ফুটার</label>
+    <input id="receiptFooter" value="${esc(S.data.shop?.receiptFooter || cfg.receiptFooter || 'ধন্যবাদ!')}">
+    <label>দিনের ওপেনিং ক্যাশ (৳)</label>
+    <input id="cashOpening" type="number" value="${Number(cfg.cashOpening || 0)}">
+    <label>রসিদ প্রস্থ</label>
+    <select id="receiptWidth">
+      <option value="58mm" ${cfg.receiptWidth==='58mm'?'selected':''}>58mm (ছোট)</option>
+      <option value="80mm" ${cfg.receiptWidth==='80mm'?'selected':''}>80mm (বড়)</option>
+    </select>
+    <label>
+      <input type="checkbox" id="autoPrintThermal" ${cfg.autoPrintThermal?'checked':''} style="width:auto">
+      বিক্রির পর অটো Thermal প্রিন্ট
+    </label>
+    <button id="cfgSave" style="margin-top:10px">${ico('check')}সেভ</button>
+  </div>
+
+  <div class="card">
+    <h2>${ico('info')}অ্যাপ</h2>
+    <p class="mute">
+      সংস্করণ: Ultimate 1.0<br>
+      ক্যামেরা স্ক্যানার: ${hasCam ? '✅ সাপোর্টেড' : '❌ সাপোর্টেড নয়'}<br>
+      অফলাইন: ${navigator.onLine ? '✅ অনলাইন' : '📴 অফলাইন'}<br>
+      সক্রিয় দোকান: ${esc(S.data.shop?.name || '-')}
+    </p>
+    <button class="ghost" id="forceSync" style="margin-top:6px">${ico('download')}সিঙ্ক করুন</button>
+    <button class="ghost" id="exportBtn" style="margin-top:6px">${ico('download')}ডেটা এক্সপোর্ট (JSON)</button>
+  </div>`;
+
+  $('cfgSave').onclick = async () => {
+    cfg.shopName = $('shopName').value.trim();
+    cfg.shopAddress = $('shopAddress').value.trim();
+    cfg.shopPhone = $('shopPhone').value.trim();
+    cfg.receiptFooter = $('receiptFooter').value.trim();
+    cfg.cashOpening = Number($('cashOpening').value || 0);
+    cfg.receiptWidth = $('receiptWidth').value;
+    cfg.autoPrintThermal = $('autoPrintThermal').checked;
+    saveCfg();
+    // Also update shop on server
+    if (S.shopId && navigator.onLine){
+      try {
+        await api('shops.save', {
+          id: S.shopId,
+          name: cfg.shopName,
+          address: cfg.shopAddress,
+          phone: cfg.shopPhone,
+          receiptFooter: cfg.receiptFooter
+        });
+        await syncNow(true);
+      } catch(_){}
+    }
+    toast('সেটিংস সেভ', 'ok');
+  };
+  $('forceSync').onclick = () => syncNow();
+  $('exportBtn').onclick = () => {
+    const data = { exportedAt: new Date().toISOString(), user: S.user, shop: S.data.shop, ...S.data };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'smartshop-backup-' + dayKey(new Date()) + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('এক্সপোর্ট হয়েছে', 'ok');
+  };
+}
+
+/* ============ NETWORK ============ */
+window.addEventListener('online', () => {
+  updateSyncBadge();
+  toast('অনলাইনে ফিরেছে', 'ok');
+  syncNow(true);
+});
+window.addEventListener('offline', () => {
+  updateSyncBadge();
+  toast('অফলাইন মোড', 'warn');
+});
+
+/* ============ BOOT ============ */
+async function boot(){
+  DB = await openDB();
+  // Load shops from server
+  if (navigator.onLine && S.token){
+    try {
+      const me = await api('auth.me');
+      setShops(me.shops || []);
+      if (!S.shopId && me.shops?.length) setShopId(me.shops[0].id);
+    } catch(_){}
+  }
+  await refreshLocal();
+  renderApp();
+  if (navigator.onLine && S.token) await syncNow(true);
+}
+
+(async function init(){
+  if ('serviceWorker' in navigator){
+    try { await navigator.serviceWorker.register('sw.js'); } catch(_){}
+  }
+  if (S.token && S.user) await boot();
+  else renderAuth('login');
+})();
+</script>
+</body>
+</html>
