@@ -1,0 +1,10 @@
+const C='shop-v3',FILES=['./','index.html','app.js','ext.js','manifest.json','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{
+    if(e.request.url.includes('fonts.g')){const copy=r.clone();caches.open(C).then(c=>c.put(e.request,copy))}
+    return r;
+  })));
+});

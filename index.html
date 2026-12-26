@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8f1832"><title>হালখাতা শপ</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef2f1;--card:#fff;--ink:#14262b;--mute:#5d7277;--line:#d3dedc;--red:#8f1832;--gold:#e9b949;color-scheme:light}
+:root[data-dark]{--bg:#0e181b;--card:#172529;--ink:#e7f0ee;--mute:#93a9ad;--line:#2b4045;--red:#b42a48;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px 'Hind Siliguri',sans-serif}
+header{background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;border-bottom:4px double var(--gold)}
+main{max-width:720px;margin:auto;padding:12px 12px 90px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;color:var(--mute);border:0;border-top:3px solid transparent;margin:0;border-radius:0;padding:10px 0}
+nav button.on{color:var(--ink);border-color:var(--red);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.hero{background:var(--red);color:#fff;border:0}.hero b{display:block;font-size:2.4rem;color:var(--gold)}
+h2{font-size:1.1rem;margin:0 0 8px}
+input,select,button{font:inherit;width:100%;margin:4px 0;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--mute)}.row button{width:auto;padding:4px 10px}.low{color:#d9480f;font-weight:700}
+@media(min-width:900px){nav{top:70px;right:auto;width:180px;flex-direction:column;justify-content:flex-start}main{margin-left:max(200px,calc(50% - 360px))}}
+header{position:sticky;top:0;z-index:2;font-size:1.15rem;box-shadow:0 2px 12px #0003}
+.card{box-shadow:0 4px 18px #14262b12}.hero{background:linear-gradient(135deg,var(--red),#4c0d1c);padding:22px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+nav button::before{display:block;font-size:1.3rem;line-height:1.2}
+nav [data-tab=home]::before{content:"🏠"}nav [data-tab=sale]::before{content:"🛒"}nav [data-tab=stock]::before{content:"📦"}nav [data-tab=money]::before{content:"💰"}nav [data-tab=set]::before{content:"⚙️"}
+.bars{display:flex;gap:8px;align-items:flex-end;text-align:center}.bars div{flex:1}.bars i{display:block;background:var(--red);border-radius:6px 6px 0 0;min-height:3px}
+.over{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px}.over input,.over button{max-width:320px}.over video{width:100%;max-height:70vh}
+[hidden]{display:none}
+@media print{header,nav,main,.over{display:none}#print{display:block!important;color:#000}}
+</style></head><body>
+<header><b id="shop">হালখাতা শপ</b><span id="net" role="status"></span></header>
+<main id="view"></main><nav id="nav"></nav><div id="print" hidden></div>
+<script src="app.js"></script><script src="ext.js"></script></body></html>
