@@ -1,2 +1,17 @@
-{"name":"হালখাতা শপ","short_name":"হালখাতা","start_url":"./","display":"standalone","background_color":"#8f1832","theme_color":"#8f1832",
-"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Smart Shop Management Pro — Ultimate",
+  "short_name": "SmartShop",
+  "description": "সম্পূর্ণ POS + Accounting + Multi-Shop + Camera Barcode + Thermal Print",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#8f1832",
+  "theme_color": "#8f1832",
+  "lang": "bn",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["business", "finance", "productivity"]
+}
