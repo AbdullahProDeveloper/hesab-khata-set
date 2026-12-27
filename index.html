@@ -4,88 +4,885 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8f1832">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Smart Shop Pro</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #8f1832; }
-  #splash {
-    position: fixed; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; color: #fff; gap: 16px;
-    font-family: 'Hind Siliguri', system-ui, sans-serif; z-index: 10;
-  }
-  #splash .logo {
-    width: 80px; height: 80px; border-radius: 50%; background: #e9b949;
-    display: grid; place-items: center; font-size: 32px; font-weight: 700; color: #14262b;
-  }
-  #splash b { font-size: 20px; }
-  #splash small { opacity: .8; font-size: 13px; }
-  #frame { width: 100%; height: 100%; border: 0; display: none; }
-  #offline {
-    position: fixed; inset: 0; display: none; flex-direction: column;
-    align-items: center; justify-content: center; background: #0a0f1a;
-    color: #fff; gap: 12px; font-family: 'Hind Siliguri', sans-serif; z-index: 20;
-  }
-  #offline b { font-size: 18px; }
-  #offline button {
-    padding: 10px 20px; border-radius: 10px; border: 0;
-    background: #8f1832; color: #fff; font-weight: 600; cursor: pointer;
-  }
+/* আপনার আগের CSS পুরোটা এখানে বসান — পরিবর্তন নেই */
+:root{--bg:#f0f4f8;--card:#fff;--card2:#f8fafc;--ink:#0f172a;--ink2:#334155;--mute:#64748b;--line:#e2e8f0;--primary:#8f1832;--primary2:#5c0f22;--gold:#f59e0b;--ok:#059669;--okbg:#d1fae5;--warn:#dc2626;--warnbg:#fee2e2;--info:#0284c7;--infobg:#dbeafe;--r:14px;--sh:0 4px 12px rgba(15,23,42,.1);color-scheme:light}
+:root[data-dark]{--bg:#0a0f1a;--card:#131b2e;--card2:#1a2540;--ink:#f1f5f9;--ink2:#cbd5e1;--mute:#94a3b8;--line:#2a3548;--primary:#c9324f;--primary2:#8f1832;--gold:#fbbf24;--ok:#34d399;--okbg:#064e3b;--warn:#f87171;--warnbg:#7f1d1d;--info:#60a5fa;--infobg:#1e3a8a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 'Hind Siliguri',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}
+.ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdr{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 12px rgba(0,0,0,.25);border-bottom:3px double var(--gold)}
+.hdr .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.hdr .brand .logo{width:36px;height:36px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#14262b;font-weight:700;font-size:16px;flex-shrink:0}
+.hdr .brand .txt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .brand .txt small{display:block;font-size:11px;opacity:.85}
+.hdr .act{display:flex;gap:6px;align-items:center}
+.hdr .ib{width:36px;height:36px;border-radius:10px;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .15s}
+.hdr .ib:hover{background:rgba(255,255,255,.3)}
+#syncDot{width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+#syncDot.offline{background:#f87171}
+#syncDot.pending{background:#fbbf24;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.drawer{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s}
+.drawer.open{pointer-events:auto;opacity:1}
+.drawer .bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(320px,85vw);background:var(--card);box-shadow:-8px 0 40px rgba(0,0,0,.3);transform:translateX(100%);transition:transform .3s;overflow-y:auto;padding:16px 0}
+.drawer.open .panel{transform:translateX(0)}
+.drawer .mh{padding:0 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.drawer .mh .logo{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#14262b;font-weight:700;font-size:18px}
+.drawer .mh b{font-size:15px}.drawer .mh small{color:var(--mute);font-size:12px}
+.menu{padding:8px 0}
+.mi{display:flex;align-items:center;gap:12px;width:100%;padding:12px 20px;background:transparent;border:0;border-left:3px solid transparent;color:var(--ink);text-align:left;font-weight:500;cursor:pointer;transition:background .15s,padding-left .2s}
+.mi:hover{background:var(--card2);padding-left:24px;border-left-color:var(--primary)}
+.mi .ico{width:18px;height:18px;color:var(--mute)}
+.mi.danger{color:var(--warn)}.mi.danger .ico{color:var(--warn)}
+.main{padding:14px 12px 90px;max-width:1200px;margin:0 auto}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--line);animation:ci .3s both}
+@keyframes ci{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card h2{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h2 .ico{color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+.sc{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 12px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.sc:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--primary)}
+.sc .si{width:36px;height:36px;border-radius:10px;background:var(--infobg);color:var(--info);display:grid;place-items:center;margin-bottom:8px}
+.sc .sl{font-size:11px;text-transform:uppercase;color:var(--mute);font-weight:600;letter-spacing:.5px}
+.sc .sv{font-size:1.15rem;font-weight:700;margin-top:2px}
+.sc.ok .si{background:var(--okbg);color:var(--ok)}.sc.ok .sv{color:var(--ok)}
+.sc.warn .si{background:var(--warnbg);color:var(--warn)}.sc.warn .sv{color:var(--warn)}
+.hero{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:0;padding:24px 20px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.3),transparent 70%)}
+.hero .hl{font-size:13px;opacity:.9}.hero .hv{font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1.15;margin:4px 0}
+.hero .hs{font-size:13px;opacity:.9}.hero .hc{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hero .chip{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}
+label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(143,24,50,.15);outline:none}
+.btn{width:100%;padding:12px 16px;border-radius:10px;border:0;background:var(--primary);color:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:transform .15s,filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:8px 12px;font-size:13px;width:auto}
+.btn.ok{background:var(--ok)}.btn.warn{background:var(--warn)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}.li .lm{flex:1;min-width:0}.li .lm b{display:block;font-size:14px}.li .lm small{display:block;color:var(--mute);font-size:12px}.li .lv{text-align:right;font-weight:600}
+.empty{text-align:center;padding:32px 16px;color:var(--mute);font-size:14px}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--card2);border:1px solid var(--line);color:var(--mute)}
+.tag.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.tag.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,var(--primary),var(--primary2))}
+.authc{background:var(--card);border-radius:20px;padding:28px 24px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.authc h1{font-size:24px;margin-bottom:4px;color:var(--primary)}
+.authc .sub{color:var(--mute);font-size:13px;margin-bottom:20px}
+.atabs{display:flex;background:var(--card2);border-radius:10px;padding:4px;margin-bottom:16px}
+.atabs button{flex:1;background:transparent;border:0;padding:9px;border-radius:8px;color:var(--mute);font-weight:600;font-size:13px;cursor:pointer}
+.atabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#toasts{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;width:min(92vw,400px);pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.15);animation:ti .3s;font-size:14px;font-weight:500}
+.toast.out{animation:to .25s forwards}.toast.ok{border-left-color:var(--ok);background:var(--okbg);color:var(--ok)}.toast.err{border-left-color:var(--warn);background:var(--warnbg);color:var(--warn)}
+@keyframes ti{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes to{to{opacity:0;transform:translateY(-20px)}}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:30;box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+@media(min-width:768px){.bnav{display:none}}
+.bnav button{flex:1;background:transparent;border:0;padding:8px 4px 6px;color:var(--mute);font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border-top:3px solid transparent}
+.bnav button .ico{width:20px;height:20px}.bnav button.on{color:var(--primary);border-color:var(--primary)}
+.cdisp{background:var(--ink);color:#fff;padding:20px;border-radius:14px;text-align:right;margin-bottom:12px;min-height:90px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.cdisp .e{font-size:13px;opacity:.7;font-family:monospace;min-height:18px}.cdisp .r{font-size:2rem;font-weight:700;font-family:monospace}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cbtn{padding:16px 8px;font-size:18px;font-weight:600;border-radius:12px;border:0;background:var(--card2);color:var(--ink);cursor:pointer;transition:transform .1s,background .15s}
+.cbtn:hover{background:var(--line)}.cbtn:active{transform:scale(.95)}
+.cbtn.op{background:var(--primary);color:#fff}.cbtn.eq{background:var(--ok);color:#fff;grid-column:span 2}.cbtn.clr{background:var(--warn);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
 
-<div id="splash">
-  <div class="logo">S</div>
-  <b>Smart Shop Pro</b>
-  <small>লোড হচ্ছে...</small>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/><path d="M9 21v-7h6v7"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.2 12.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 7H6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v2H5a2 2 0 0 0-2 2Z"/><path d="M3 9v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H5"/><circle cx="16.5" cy="14" r="1"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.4"/><path d="M17.5 13.5A6.5 6.5 0 0 1 22 20"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16M15 4v16"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 12h10"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h.01M8 14h2M12 14h2M16 14h.01M8 18h6M16 18h.01"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 20h14"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+</svg>
 
-<iframe id="frame" allow="camera; microphone; clipboard-read; clipboard-write"></iframe>
-
-<div id="offline">
-  <b>📴 ইন্টারনেট নেই</b>
-  <small>অনলাইনে ফিরে আবার চেষ্টা করুন</small>
-  <button onclick="location.reload()">রিফ্রেশ</button>
-</div>
+<div id="app"></div>
+<div id="toasts"></div>
 
 <script>
-  // ⚠️ আপনার Apps Script URL এখানে বসান
-  const GAS_URL = 'https://script.google.com/macros/s/AKfycbzfXksplqNtUTLwyZs59IgEEuDZaeMafVkssA48y5AR9LBbYJZySmgaNigUB4g1vogr/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzfXksplqNtUTLwyZs59IgEEuDZaeMafVkssA48y5AR9LBbYJZySmgaNigUB4g1vogr/exec';
 
-  const frame = document.getElementById('frame');
-  const splash = document.getElementById('splash');
-  const offline = document.getElementById('offline');
+const CFG_DEF = { lang:'bn', dark:false, shopName:'Smart Shop Pro', shopAddress:'', shopPhone:'', receiptFooter:'ধন্যবাদ!', cashOpening:0 };
+let cfg = Object.assign({}, CFG_DEF, JSON.parse(localStorage.getItem('cfg') || '{}'));
+const saveCfg = () => localStorage.setItem('cfg', JSON.stringify(cfg));
 
-  function loadApp() {
-    if (!navigator.onLine) {
-      offline.style.display = 'flex';
-      splash.style.display = 'none';
-      return;
+const S = {
+  token: localStorage.getItem('token') || '',
+  user: JSON.parse(localStorage.getItem('user') || 'null'),
+  shopId: localStorage.getItem('shopId') || '',
+  shops: JSON.parse(localStorage.getItem('shops') || '[]'),
+  page: 'dashboard',
+  cart: [],
+  data: { products:[], customers:[], suppliers:[], sales:[], purchases:[], expenses:[], cashTxn:[], notifications:[], shop:null },
+  calc: { expr:'', result:'0' }
+};
+
+/* i18n — full */
+const I = {bn:{dashboard:'ড্যাশবোর্ড',sales:'বিক্রি',purchases:'ক্রয়',stock:'স্টক',expenses:'খরচ',customers:'কাস্টমার',due:'বাকি',suppliers:'সাপ্লায়ার',cashbox:'ক্যাশবক্স',invoices:'ইনভয়েস',reports:'রিপোর্ট',barcode:'বারকোড',calculator:'ক্যালকুলেটর',notifications:'নোটিফিকেশন',users:'ইউজার',shops:'দোকান',settings:'সেটিংস',logout:'লগআউট',todaySales:'আজকের বিক্রি',cash:'নগদ',credit:'বাকি',mobile:'মোবাইল',expense:'খরচ',profit:'লাভ',totalDue:'মোট বাকি',totalSales:'মোট বিক্রি',newSale:'নতুন বিক্রি',addToCart:'কার্টে যোগ',product:'পণ্য',qty:'পরিমাণ',subtotal:'উপমোট',discount:'ছাড়',total:'মোট',customerName:'কাস্টমার নাম',mobileNo:'মোবাইল',method:'পেমেন্ট',completeSale:'বিক্রি সম্পন্ন',cartEmpty:'কার্ট খালি',newExpense:'নতুন খরচ',title:'বিবরণ',category:'ক্যাটাগরি',amount:'পরিমাণ',save:'সেভ',newCustomer:'নতুন কাস্টমার',name:'নাম',phone:'মোবাইল',address:'ঠিকানা',newSupplier:'নতুন সাপ্লায়ার',newProduct:'নতুন পণ্য',barcode2:'বারকোড',sellPrice:'বিক্রয়মূল্য',costPrice:'ক্রয়মূল্য',minStock:'সর্বনিম্ন স্টক',stock2:'স্টক',pay:'জমা নিন',newPurchase:'নতুন ক্রয়',supplier:'সাপ্লায়ার',paid:'পরিশোধ',cashIn:'ক্যাশ জমা',cashOut:'ক্যাশ উত্তোলন',reason:'কারণ',saveSettings:'সেটিংস সেভ',installApp:'অ্যাপ ইনস্টল',language:'ভাষা',theme:'থিম',lightMode:'লাইট',darkMode:'ডার্ক',login:'লগইন',register:'রেজিস্টার',username:'ইউজারনেম',email:'ইমেইল',password:'পাসওয়ার্ড',shopName:'দোকানের নাম',welcome:'স্বাগতম',noData:'কোনো ডেটা নেই',loading:'লোড হচ্ছে...',syncSuccess:'সিঙ্ক সফল',syncFailed:'সিঙ্ক ব্যর্থ',saleSaved:'বিক্রি সেভ হয়েছে',stockNo:'স্টক নেই',nameRequired:'নাম দিন',invalidAmount:'পরিমাণ ভুল',offline:'অফলাইন',online:'অনলাইন',pending:'সিঙ্ক বাকি',lowStock:'স্টক কম',recentSales:'সাম্প্রতিক বিক্রি',payCash:'নগদ',payCredit:'বাকি',payMobile:'মোবাইল',active:'সক্রিয়',approve:'অনুমোদন',suspend:'সাসপেন্ড',opening:'ওপেনিং',balance:'ব্যালেন্স',search:'খুঁজুন...',invoiceNo:'ইনভয়েস',date:'তারিখ',paidAmount:'পরিশোধিত',dueAmount:'বাকি',forgotPw:'পাসওয়ার্ড ভুলে গেছেন?'},en:{dashboard:'Dashboard',sales:'Sales',purchases:'Purchases',stock:'Stock',expenses:'Expenses',customers:'Customers',due:'Due',suppliers:'Suppliers',cashbox:'Cashbox',invoices:'Invoices',reports:'Reports',barcode:'Barcode',calculator:'Calculator',notifications:'Notifications',users:'Users',shops:'Shops',settings:'Settings',logout:'Logout',todaySales:"Today's Sales",cash:'Cash',credit:'Credit',mobile:'Mobile',expense:'Expense',profit:'Profit',totalDue:'Total Due',totalSales:'Total Sales',newSale:'New Sale',addToCart:'Add to Cart',product:'Product',qty:'Qty',subtotal:'Subtotal',discount:'Discount',total:'Total',customerName:'Customer Name',mobileNo:'Mobile',method:'Payment',completeSale:'Complete Sale',cartEmpty:'Cart empty',newExpense:'New Expense',title:'Title',category:'Category',amount:'Amount',save:'Save',newCustomer:'New Customer',name:'Name',phone:'Phone',address:'Address',newSupplier:'New Supplier',newProduct:'New Product',barcode2:'Barcode',sellPrice:'Sell Price',costPrice:'Cost Price',minStock:'Min Stock',stock2:'Stock',pay:'Pay',newPurchase:'New Purchase',supplier:'Supplier',paid:'Paid',cashIn:'Cash In',cashOut:'Cash Out',reason:'Reason',saveSettings:'Save Settings',installApp:'Install App',language:'Language',theme:'Theme',lightMode:'Light',darkMode:'Dark',login:'Login',register:'Register',username:'Username',email:'Email',password:'Password',shopName:'Shop Name',welcome:'Welcome',noData:'No data',loading:'Loading...',syncSuccess:'Sync success',syncFailed:'Sync failed',saleSaved:'Sale saved',stockNo:'Out of stock',nameRequired:'Name required',invalidAmount:'Invalid amount',offline:'Offline',online:'Online',pending:'Pending sync',lowStock:'Low stock',recentSales:'Recent Sales',payCash:'Cash',payCredit:'Credit',payMobile:'Mobile',active:'Active',approve:'Approve',suspend:'Suspend',opening:'Opening',balance:'Balance',search:'Search...',invoiceNo:'Invoice',date:'Date',paidAmount:'Paid',dueAmount:'Due',forgotPw:'Forgot password?'}};
+const t = k => (I[cfg.lang] && I[cfg.lang][k]) || I.bn[k] || k;
+
+const $ = id => document.getElementById(id);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tk = n => '৳' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const uid = p => (p || 'R') + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const dayKey = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(d instanceof Date ? d : new Date(d));
+const ico = n => '<svg class="ico"><use href="#i-' + n + '"/></svg>';
+const fmtDate = ts => ts ? new Date(ts).toLocaleString(cfg.lang === 'en' ? 'en-GB' : 'bn-BD', { timeZone: 'Asia/Dhaka' }) : '';
+
+function toast(msg, type, ms) {
+  type = type || 'info'; ms = ms || 3000;
+  const tt = document.createElement('div');
+  tt.className = 'toast ' + type;
+  tt.textContent = msg;
+  $('toasts').append(tt);
+  setTimeout(() => { tt.classList.add('out'); setTimeout(() => tt.remove(), 260); }, ms);
+}
+
+/* ============ IndexedDB (offline storage) ============ */
+let DB = null;
+function openDB() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('smartshop_offline', 1);
+    r.onupgradeneeded = () => {
+      const d = r.result;
+      ['products','customers','suppliers','sales','purchases','expenses','cashTxn','notifications','queue','shops'].forEach(n => {
+        if (!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath:'id' });
+      });
+    };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+const idbAll = s => new Promise((res, rej) => {
+  if (!DB) return res([]);
+  const r = DB.transaction(s, 'readonly').objectStore(s).getAll();
+  r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error);
+});
+const idbPut = (s, o) => new Promise((res, rej) => {
+  if (!DB) return res();
+  const tx = DB.transaction(s, 'readwrite'); tx.objectStore(s).put(o);
+  tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+});
+const idbDel = (s, id) => new Promise((res, rej) => {
+  if (!DB) return res();
+  const tx = DB.transaction(s, 'readwrite'); tx.objectStore(s).delete(id);
+  tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+});
+const idbClear = s => new Promise((res, rej) => {
+  if (!DB) return res();
+  const tx = DB.transaction(s, 'readwrite'); tx.objectStore(s).clear();
+  tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+});
+
+async function refresh() {
+  S.data.products = await idbAll('products');
+  S.data.customers = await idbAll('customers');
+  S.data.suppliers = await idbAll('suppliers');
+  S.data.sales = (await idbAll('sales')).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  S.data.purchases = (await idbAll('purchases')).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  S.data.expenses = (await idbAll('expenses')).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  S.data.cashTxn = (await idbAll('cashTxn')).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  S.data.notifications = (await idbAll('notifications')).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  S.data.shop = (await idbAll('shops')).find(s => s.id === S.shopId) || null;
+}
+
+/* ============ JSONP API (CORS-safe) ============ */
+let cbSeq = 0;
+function api(action, payload) {
+  payload = payload || {};
+  return new Promise((resolve, reject) => {
+    if (!navigator.onLine) return reject(new Error('OFFLINE'));
+    const cb = 'cb_' + Date.now() + '_' + (++cbSeq);
+    const body = JSON.stringify(Object.assign({ action, token: S.token, shopId: S.shopId }, payload));
+    const url = API_URL + '?callback=' + cb + '&body=' + encodeURIComponent(body);
+    const script = document.createElement('script');
+    script.src = url;
+    let done = false;
+    const timeout = setTimeout(() => {
+      if (done) return; done = true;
+      delete window[cb]; script.remove(); reject(new Error('Timeout'));
+    }, 20000);
+    window[cb] = function (res) {
+      if (done) return; done = true;
+      clearTimeout(timeout); delete window[cb]; script.remove();
+      if (!res) return reject(new Error('Empty'));
+      if (!res.ok) {
+        if (res.code === 'unauthorized') { logoutLocal(); reject(new Error('Session expired')); return; }
+        return reject(new Error(res.error || 'API error'));
+      }
+      resolve(res.data);
+    };
+    script.onerror = function () {
+      if (done) return; done = true;
+      clearTimeout(timeout); delete window[cb]; script.remove(); reject(new Error('Network'));
+    };
+    document.body.appendChild(script);
+  });
+}
+
+/* ============ Offline queue ============ */
+async function queueOp(action, payload) {
+  const op = { id: uid('q'), action, payload, tries: 0, createdAt: Date.now() };
+  await idbPut('queue', op);
+  updateBadge();
+  if (navigator.onLine) setTimeout(() => syncNow(true), 300);
+  return op;
+}
+async function updateBadge() {
+  const q = await idbAll('queue');
+  const dot = $('syncDot');
+  if (!dot) return;
+  dot.className = '';
+  if (!navigator.onLine) dot.classList.add('offline');
+  else if (q.length > 0) dot.classList.add('pending');
+}
+
+let syncing = false;
+async function syncNow(silent) {
+  if (syncing || !navigator.onLine || !S.token || !S.shopId) return;
+  syncing = true; updateBadge();
+  try {
+    const queue = await idbAll('queue');
+    if (queue.length) {
+      const ops = queue.map(o => ({ id:o.id, action:o.action, payload:o.payload }));
+      const res = await api('sync.push', { ops });
+      for (const r of (res.results || [])) {
+        if (r.ok) await idbDel('queue', r.id);
+        else {
+          const op = queue.find(q => q.id === r.id);
+          if (op) { op.tries++; if (op.tries > 3) await idbDel('queue', op.id); else await idbPut('queue', op); }
+        }
+      }
     }
-    offline.style.display = 'none';
-    frame.src = GAS_URL;
-    frame.style.display = 'block';
-    splash.style.display = 'none';
+    const data = await api('sync.pull');
+    for (const key of ['products','customers','suppliers','sales','purchases','expenses','cashTxn','notifications']) {
+      if (Array.isArray(data[key])) {
+        await idbClear(key);
+        for (const item of data[key]) await idbPut(key, item);
+      }
+    }
+    if (data.shop) await idbPut('shops', data.shop);
+    await refresh();
+    updateBadge();
+    if (!silent) toast(t('syncSuccess'), 'ok');
+  } catch (e) {
+    console.warn('Sync:', e);
+    if (!silent) toast(t('syncFailed') + ': ' + e.message, 'err');
   }
+  syncing = false; updateBadge();
+}
 
-  // iframe লোড হলে splash লুকান
-  frame.addEventListener('load', () => {
-    splash.style.display = 'none';
-  });
+/* ============ Auth ============ */
+function logoutLocal() {
+  ['token','user','shopId','shops'].forEach(k => localStorage.removeItem(k));
+  S.token = ''; S.user = null; S.shopId = ''; S.shops = [];
+  renderAuth('login');
+}
 
-  window.addEventListener('online', loadApp);
-  window.addEventListener('offline', () => {
-    offline.style.display = 'flex';
-    frame.style.display = 'none';
-  });
+function renderAuth(mode) {
+  mode = mode || 'login';
+  $('app').innerHTML = `
+  <div class="auth"><div class="authc">
+    <h1>Smart Shop Pro</h1>
+    <p class="sub">${cfg.lang === 'en' ? 'Business management' : 'ব্যবসা ম্যানেজমেন্ট'}</p>
+    <div class="atabs">
+      <button data-mode="login" class="${mode === 'login' ? 'on' : ''}">${t('login')}</button>
+      <button data-mode="register" class="${mode === 'register' ? 'on' : ''}">${t('register')}</button>
+    </div>
+    <form id="authForm">
+      ${mode === 'register' ? `<label>${t('username')}</label><input name="username" required minlength="3"><label>${t('shopName')}</label><input name="shopName">` : `<label>${t('username')}</label><input name="username" required>`}
+      <label>${t('email')}</label><input name="email" type="email" required>
+      <label>${t('password')}${mode === 'register' ? ' (6+)' : ''}</label><input name="password" type="password" required minlength="6">
+      <button type="submit" class="btn" style="margin-top:14px">${mode === 'login' ? t('login') : t('register')}</button>
+    </form>
+    ${mode === 'login' ? `<p style="margin-top:10px;text-align:center;font-size:13px"><a href="#" id="forgotLink" style="color:var(--primary)">${t('forgotPw')}</a></p>` : ''}
+    <p style="margin-top:14px;font-size:12px;text-align:center;color:var(--mute)">
+      ${navigator.onLine ? '✅ Online' : '📴 Offline'}
+    </p>
+  </div></div>`;
+  $$('.atabs button').forEach(b => b.onclick = () => renderAuth(b.dataset.mode));
+  $('authForm').onsubmit = async e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.target));
+    const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
+    if (!navigator.onLine) { toast('Connect to internet once', 'warn', 4000); btn.disabled = false; return; }
+    try {
+      const r = await api(mode === 'register' ? 'auth.register' : 'auth.login', fd);
+      if (r.token) {
+        S.token = r.token; S.user = r.user; S.shopId = r.shopId || r.user.defaultShopId || '';
+        localStorage.setItem('token', r.token);
+        localStorage.setItem('user', JSON.stringify(r.user));
+        localStorage.setItem('shopId', S.shopId);
+        toast(t('welcome') + ' ' + r.user.username, 'ok');
+        await boot();
+      } else {
+        toast('Registered! Wait for approval', 'ok', 4000);
+        renderAuth('login');
+      }
+    } catch (x) { toast(x.message || 'Error', 'err', 4000); btn.disabled = false; }
+  };
+  const fl = $('forgotLink');
+  if (fl) fl.onclick = function (e) {
+    e.preventDefault();
+    const email = prompt('Email:') || '';
+    if (!email) return;
+    const pwd = prompt('New password (6+):') || '';
+    if (pwd.length < 6) return toast('Password too short', 'err');
+    api('auth.resetPassword', { email, newPassword: pwd })
+      .then(() => toast('Password reset OK!', 'ok', 4000))
+      .catch(err => toast(err.message, 'err'));
+  };
+}
 
-  // Service Worker রেজিস্টার (PWA ইনস্টলযোগ্যতার জন্য আবশ্যক)
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+/* ============ Boot ============ */
+async function boot() {
+  DB = await openDB();
+  if (navigator.onLine && S.token) {
+    try {
+      const me = await api('auth.me');
+      S.shops = me.shops || [];
+      localStorage.setItem('shops', JSON.stringify(S.shops));
+      if (!S.shopId && S.shops.length) { S.shopId = S.shops[0].id; localStorage.setItem('shopId', S.shopId); }
+    } catch (e) { console.warn('Boot:', e); }
   }
+  await refresh();
+  renderApp();
+  if (navigator.onLine && S.token) syncNow(true);
+  setInterval(() => { if (navigator.onLine && S.token) syncNow(true); }, 30000);
+}
 
-  loadApp();
+/* ============ App Shell ============ */
+function renderApp() {
+  const isAdmin = S.user.role === 'admin';
+  const menu = [
+    { k:'dashboard', i:'home', l:t('dashboard') },
+    { k:'sales', i:'cart', l:t('sales') },
+    { k:'purchases', i:'box', l:t('purchases') },
+    { k:'stock', i:'box', l:t('stock') },
+    { k:'expenses', i:'wallet', l:t('expenses') },
+    { k:'customers', i:'users', l:t('customers') },
+    { k:'due', i:'wallet', l:t('due') },
+    { k:'suppliers', i:'users', l:t('suppliers') },
+    { k:'cashbox', i:'wallet', l:t('cashbox') },
+    { k:'invoices', i:'sheet', l:t('invoices') },
+    { k:'reports', i:'sheet', l:t('reports') },
+    { k:'barcode', i:'scan', l:t('barcode') },
+    { k:'calculator', i:'calc', l:t('calculator') },
+    { k:'notifications', i:'info', l:t('notifications') },
+    { k:'settings', i:'cog', l:t('settings') }
+  ];
+  if (isAdmin) menu.push({ k:'users', i:'users', l:t('users') }, { k:'shops', i:'box', l:t('shops') });
+
+  document.documentElement.toggleAttribute('data-dark', !!cfg.dark);
+  document.documentElement.lang = cfg.lang === 'en' ? 'en' : 'bn';
+
+  $('app').innerHTML = `
+  <header class="hdr">
+    <div class="brand">
+      <div class="logo">${esc((S.data.shop?.name || cfg.shopName || 'S').charAt(0))}</div>
+      <div class="txt"><b>${esc(S.data.shop?.name || cfg.shopName || 'Smart Shop Pro')}</b><small>${esc(S.user.username)} · ${esc(S.user.role)}</small></div>
+    </div>
+    <div class="act">
+      <span id="syncDot"></span>
+      <button class="ib" data-act="theme">${ico(cfg.dark ? 'sun' : 'moon')}</button>
+      <button class="ib" data-act="lang">${ico('globe')}</button>
+      <button class="ib" data-act="menu">${ico('menu')}</button>
+    </div>
+  </header>
+  <div class="drawer" id="drawer">
+    <div class="bg" data-act="closemenu"></div>
+    <div class="panel">
+      <div class="mh"><div class="logo">${esc((S.user.username || 'U').charAt(0).toUpperCase())}</div>
+      <div><b>${esc(S.user.username)}</b><br><small>${esc(S.user.email || '')}</small></div></div>
+      <div class="menu">
+        ${menu.map(m => `<button class="mi" data-page="${m.k}">${ico(m.i)}<span>${m.l}</span></button>`).join('')}
+        <hr style="border:0;border-top:1px solid var(--line);margin:8px 0">
+        <button class="mi" data-act="sync">${ico('refresh')}<span>${t('syncSuccess')}</span></button>
+        <button class="mi danger" data-act="logout">${ico('logout')}<span>${t('logout')}</span></button>
+      </div>
+    </div>
+  </div>
+  <main class="main" id="main"></main>
+  <nav class="bnav">
+    <button data-page="dashboard" class="${S.page === 'dashboard' ? 'on' : ''}">${ico('home')}<span>${t('dashboard')}</span></button>
+    <button data-page="sales" class="${S.page === 'sales' ? 'on' : ''}">${ico('cart')}<span>${t('sales')}</span></button>
+    <button data-page="stock" class="${S.page === 'stock' ? 'on' : ''}">${ico('box')}<span>${t('stock')}</span></button>
+    <button data-page="expenses" class="${S.page === 'expenses' ? 'on' : ''}">${ico('wallet')}<span>${t('expenses')}</span></button>
+    <button data-act="menu">${ico('menu')}<span>${t('settings')}</span></button>
+  </nav>`;
+  updateBadge();
+  renderPage();
+}
+
+function renderPage() {
+  const main = $('main'); if (!main) return;
+  const pages = {dashboard:pageDash,sales:pageSales,purchases:pagePur,stock:pageStock,expenses:pageExp,customers:pageCust,due:pageDue,suppliers:pageSup,cashbox:pageCash,invoices:pageInv,reports:pageRpt,barcode:pageBar,calculator:pageCalc,notifications:pageNotif,users:pageUsers,shops:pageShops,settings:pageSet};
+  Promise.resolve((pages[S.page] || pageDash)()).catch(err => { main.innerHTML = `<div class="card"><div class="empty">${esc(err.message)}</div></div>`; });
+}
+
+/* Global clicks */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-page],[data-act]'); if (!el) return;
+  if (el.dataset.page) { S.page = el.dataset.page; $('drawer')?.classList.remove('open'); renderApp(); return; }
+  const act = el.dataset.act;
+  if (act === 'menu') { $('drawer').classList.toggle('open'); return; }
+  if (act === 'closemenu') { $('drawer').classList.remove('open'); return; }
+  if (act === 'theme') { cfg.dark = !cfg.dark; saveCfg(); renderApp(); return; }
+  if (act === 'lang') { cfg.lang = cfg.lang === 'en' ? 'bn' : 'en'; saveCfg(); renderApp(); return; }
+  if (act === 'logout') { if (confirm('Logout?')) { try { await api('auth.logout'); } catch(_){} logoutLocal(); } return; }
+  if (act === 'sync') { await syncNow(); return; }
+});
+
+/* ============ Pages (Dashboard, Sales, etc.) ============ */
+function pageDash() {
+  const sales = S.data.sales || [], exp = S.data.expenses || [];
+  const todayKey = dayKey(new Date()), yKey = dayKey(new Date(Date.now() - 864e5));
+  const mKey = todayKey.slice(0, 7), y2Key = todayKey.slice(0, 4);
+  const sum = (a, k) => a.reduce((n, x) => n + Number(x[k] || 0), 0);
+  const inDay = (l, k) => l.filter(x => dayKey(x.createdAt) === k);
+  const inMonth = l => l.filter(x => dayKey(x.createdAt).startsWith(mKey));
+  const inYear = l => l.filter(x => dayKey(x.createdAt).startsWith(y2Key));
+  const calc = l => ({ total:sum(l,'total'), cash:sum(l.filter(s=>s.method==='cash'),'total'), credit:sum(l.filter(s=>s.method==='credit'),'total'), mobile:sum(l.filter(s=>s.method==='mobile'),'total'), cogs:sum(l,'cost') });
+  const tc = calc(inDay(sales, todayKey)), tE = sum(inDay(exp, todayKey), 'amount');
+  const yc = calc(inDay(sales, yKey)), mc = calc(inMonth(sales)), yc2 = calc(inYear(sales));
+  const totalDue = (S.data.customers || []).reduce((n, c) => n + Number(c.totalDue || 0), 0);
+  const low = (S.data.products || []).filter(p => Number(p.stock || 0) <= Number(p.minStock || 0));
+
+  $('main').innerHTML = `
+  <section class="card hero">
+    <div class="hl">${t('todaySales')}</div>
+    <div class="hv">${tk(tc.total)}</div>
+    <div class="hs">${t('profit')}: ${tk(tc.total - tc.cogs - tE)}</div>
+    <div class="hc"><span class="chip">${t('cash')}: ${tk(tc.cash)}</span><span class="chip">${t('credit')}: ${tk(tc.credit)}</span><span class="chip">${t('mobile')}: ${tk(tc.mobile)}</span></div>
+  </section>
+  <div class="card"><h2>${ico('home')} ${t('dashboard')}</h2>
+    <div class="grid">
+      <div class="sc" data-page="sales"><div class="si">${ico('cart')}</div><div class="sl">${t('todaySales')}</div><div class="sv">${tk(tc.total)}</div></div>
+      <div class="sc" data-page="expenses"><div class="si">${ico('wallet')}</div><div class="sl">${t('expense')}</div><div class="sv">${tk(tE)}</div></div>
+      <div class="sc ok" data-page="reports"><div class="si">${ico('check')}</div><div class="sl">${t('profit')}</div><div class="sv">${tk(tc.total - tc.cogs - tE)}</div></div>
+      <div class="sc warn" data-page="due"><div class="si">${ico('alert')}</div><div class="sl">${t('totalDue')}</div><div class="sv">${tk(totalDue)}</div></div>
+      <div class="sc" data-page="sales"><div class="si">${ico('sheet')}</div><div class="sl">${cfg.lang==='en'?'Yesterday':'গতকাল'}</div><div class="sv">${tk(yc.total)}</div></div>
+      <div class="sc" data-page="sales"><div class="si">${ico('sheet')}</div><div class="sl">${cfg.lang==='en'?'Month':'মাস'}</div><div class="sv">${tk(mc.total)}</div></div>
+      <div class="sc" data-page="sales"><div class="si">${ico('sheet')}</div><div class="sl">${cfg.lang==='en'?'Year':'বছর'}</div><div class="sv">${tk(yc2.total)}</div></div>
+      <div class="sc" data-page="stock"><div class="si">${ico('box')}</div><div class="sl">${t('lowStock')}</div><div class="sv">${low.length}</div></div>
+    </div>
+  </div>
+  <div class="card"><h2>${ico('cart')} ${t('recentSales')}</h2>
+    ${sales.slice(0, 5).map(s => `<div class="li"><div class="lm"><b>${esc(s.invoiceNo||'')}</b><small>${esc(s.customerName||t('cash'))} · ${fmtDate(s.createdAt)}</small></div><div class="lv">${tk(s.total)}</div></div>`).join('') || `<div class="empty">${t('noData')}</div>`}
+  </div>`;
+}
+
+function pageSales() {
+  const products = S.data.products || [], customers = S.data.customers || [];
+  $('main').innerHTML = `
+  <div class="card"><h2>${ico('cart')} ${t('newSale')}</h2>
+    <label>${t('product')}</label>
+    <select id="sPid">${products.filter(p => Number(p.stock||0) > 0).map(p => `<option value="${p.id}">${esc(p.name)} · ${tk(p.sellPrice)} · ${p.stock||0}</option>`).join('') || `<option value="">${t('noData')}</option>`}</select>
+    <label>${t('qty')}</label><input id="sQty" type="number" value="1" min="1">
+    <button class="btn" id="sAdd" style="margin-top:10px">${ico('plus')} ${t('addToCart')}</button>
+    <div id="cartView" style="margin-top:12px"></div>
+    <hr style="margin:14px 0;border:0;border-top:1px solid var(--line)">
+    <label>${t('customerName')}</label><input id="sCust" list="dl-c" placeholder="${t('name')}">
+    <datalist id="dl-c">${customers.map(c => `<option value="${esc(c.name)}">`).join('')}</datalist>
+    <label>${t('mobileNo')}</label><input id="sPhone" type="tel">
+    <label>${t('method')}</label><select id="sMethod"><option value="cash">${t('payCash')}</option><option value="credit">${t('payCredit')}</option><option value="mobile">${t('payMobile')}</option></select>
+    <label>${t('discount')} (৳)</label><input id="sDisc" type="number" value="0" min="0">
+    <button class="btn ok" id="sDone" style="margin-top:12px">${ico('check')} ${t('completeSale')}</button>
+  </div>`;
+
+  const cart = S.cart;
+  function renderCart() {
+    const sub = cart.reduce((n, c) => n + c.price * c.qty, 0);
+    $('cartView').innerHTML = cart.length
+      ? cart.map((c, i) => `<div class="li"><div class="lm"><b>${esc(c.name)}</b><small>${c.qty} × ${tk(c.price)}</small></div><div class="lv">${tk(c.price*c.qty)} <button class="btn sm ghost" data-rm="${i}">×</button></div></div>`).join('') + `<div class="li"><div class="lm"><b>${t('subtotal')}</b></div><div class="lv">${tk(sub)}</div></div>`
+      : `<div class="empty">${t('cartEmpty')}</div>`;
+  }
+  renderCart();
+  $('sAdd').onclick = () => {
+    const p = products.find(x => x.id === $('sPid').value); const qty = Number($('sQty').value);
+    if (!p) return toast(t('noData'), 'err');
+    if (!Number.isInteger(qty) || qty < 1) return toast(t('invalidAmount'), 'err');
+    const ex = cart.find(c => c.productId === p.id); const tq = (ex?.qty||0) + qty;
+    if (tq > Number(p.stock||0)) return toast(t('stockNo'), 'err');
+    if (ex) ex.qty = tq; else cart.push({ productId:p.id, name:p.name, qty, price:Number(p.sellPrice||0) });
+    renderCart(); toast(p.name + ' ✓', 'ok', 1200);
+  };
+  $('cartView').onclick = e => { const rm = e.target.dataset.rm; if (rm !== undefined) { cart.splice(+rm, 1); renderCart(); } };
+  $('sDone').onclick = async () => {
+    if (!cart.length) return toast(t('cartEmpty'), 'err');
+    const method = $('sMethod').value, custName = $('sCust').value.trim(), phone = $('sPhone').value.trim();
+    if (method !== 'cash' && !custName) return toast(t('nameRequired'), 'err');
+    const subtotal = cart.reduce((n, c) => n + c.price*c.qty, 0);
+    const disc = Number($('sDisc').value || 0);
+    if (disc > subtotal) return toast('Discount error', 'err');
+    const total = subtotal - disc;
+    const cost = cart.reduce((n, c) => { const p = products.find(x => x.id === c.productId); return n + Number(p?.costPrice||0)*c.qty; }, 0);
+    const invoiceNo = 'INV-' + dayKey(new Date()).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random()*9000);
+    const saleId = uid('S'), now = new Date().toISOString();
+    const sale = { id:saleId, invoiceNo, customerName:custName, customerPhone:phone, method, subtotal, discount:disc, total, cost, paid: method==='cash'?total:0, due: method==='cash'?0:total, itemsJson: JSON.stringify(cart.map(c=>({productId:c.productId,name:c.name,qty:c.qty,price:c.price}))), createdBy:S.user.id, createdAt:now };
+    try {
+      await idbPut('sales', sale);
+      for (const c of cart) { const p = products.find(x => x.id === c.productId); if (p) await idbPut('products', Object.assign({}, p, { stock: Number(p.stock||0) - c.qty })); }
+      if (custName && sale.due > 0) {
+        let c = S.data.customers.find(x => x.name === custName && (!phone || x.phone === phone));
+        if (!c) c = { id: uid('C'), name: custName, phone, address:'', totalDue:0, createdAt:now };
+        c.totalDue = Number(c.totalDue||0) + sale.due;
+        await idbPut('customers', c);
+      }
+      if (method === 'cash' && sale.paid > 0) {
+        await idbPut('cashTxn', { id:uid('CT'), type:'in', amount:sale.paid, refType:'sale', refId:saleId, note:invoiceNo, createdBy:S.user.id, createdAt:now });
+      }
+      await refresh();
+      toast(t('saleSaved') + ': ' + invoiceNo, 'ok');
+      cart.length = 0; renderCart();
+      $('sCust').value = ''; $('sPhone').value = ''; $('sDisc').value = 0;
+      await queueOp('sale.create', { id:saleId, invoiceNo, customerName:custName, customerPhone:phone, method, subtotal, discount:disc, total, cost, paid:sale.paid, due:sale.due, items: JSON.parse(sale.itemsJson), createdAt:now });
+      renderPage();
+    } catch (e) { toast('Save failed: ' + e.message, 'err'); }
+  };
+}
+
+function pagePur() {
+  const products = S.data.products || [], suppliers = S.data.suppliers || [];
+  $('main').innerHTML = `<div class="card"><h2>${ico('box')} ${t('newPurchase')}</h2>
+    <label>${t('supplier')}</label><input id="pSup" list="dl-s" placeholder="${t('name')}">
+    <datalist id="dl-s">${suppliers.map(s => `<option value="${esc(s.name)}">`).join('')}</datalist>
+    <label>${t('product')}</label><select id="pPid">${products.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+    <label>${t('qty')}</label><input id="pQty" type="number" value="1" min="1">
+    <label>${t('costPrice')}</label><input id="pCost" type="number" value="0" min="0">
+    <label>${t('paid')}</label><input id="pPaid" type="number" value="0" min="0">
+    <button class="btn ok" id="pSave" style="margin-top:12px">${ico('check')} ${t('save')}</button>
+  </div>`;
+  $('pSave').onclick = async () => {
+    const sup = $('pSup').value.trim(), pid = $('pPid').value, qty = Number($('pQty').value), cost = Number($('pCost').value), paid = Number($('pPaid').value);
+    if (!sup) return toast(t('nameRequired'), 'err');
+    const p = products.find(x => x.id === pid); if (!p) return toast(t('noData'), 'err');
+    const sub = qty*cost, due = sub - paid;
+    const invNo = 'PUR-' + dayKey(new Date()).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random()*9000);
+    const pid2 = uid('PU'), now = new Date().toISOString();
+    await idbPut('purchases', { id:pid2, invoiceNo:invNo, supplierName:sup, subtotal:sub, paid, due, method:'cash', itemsJson:JSON.stringify([{productId:pid,name:p.name,qty,price:cost}]), createdBy:S.user.id, createdAt:now });
+    await idbPut('products', Object.assign({}, p, { stock:Number(p.stock||0)+qty, costPrice:cost }));
+    let s = suppliers.find(x => x.name === sup);
+    if (!s) s = { id:uid('SU'), name:sup, phone:'', address:'', totalDue:0, createdAt:now };
+    if (due > 0) s.totalDue = Number(s.totalDue||0) + due;
+    await idbPut('suppliers', s);
+    if (paid > 0) await idbPut('cashTxn', { id:uid('CT'), type:'out', amount:paid, refType:'purchase', refId:pid2, note:invNo, createdBy:S.user.id, createdAt:now });
+    await refresh();
+    toast(t('save') + ' ✓', 'ok');
+    await queueOp('purchase.create', { id:pid2, invoiceNo:invNo, supplierName:sup, subtotal:sub, paid, due, method:'cash', items:[{productId:pid,name:p.name,qty,price:cost}], createdAt:now });
+    renderPage();
+  };
+}
+
+function pageStock() {
+  const products = S.data.products || [];
+  $('main').innerHTML = `<div class="card"><h2>${ico('plus')} ${t('newProduct')}</h2>
+    <label>${t('name')}</label><input id="nName"><label>${t('barcode2')}</label><input id="nBar">
+    <label>${t('sellPrice')}</label><input id="nSell" type="number" step="0.01" min="0">
+    <label>${t('costPrice')}</label><input id="nCost" type="number" step="0.01" min="0">
+    <label>${t('minStock')}</label><input id="nMin" type="number" value="5" min="0">
+    <button class="btn ok" id="nSave" style="margin-top:12px">${ico('check')} ${t('save')}</button>
+  </div>
+  <div class="card"><h2>${ico('box')} ${t('stock')} (${products.length})</h2>
+    <input id="nSearch" placeholder="${t('search')}">
+    <div id="nList">${products.map(p => `<div class="li"><div class="lm"><b>${esc(p.name)}</b><small>${tk(p.sellPrice)} ${p.barcode ? '· ' + esc(p.barcode) : ''}</small></div><div class="lv">${p.stock||0}</div></div>`).join('') || `<div class="empty">${t('noData')}</div>`}</div>
+  </div>`;
+  $('nSearch').oninput = e => { const q = e.target.value.toLowerCase(); $('nList').innerHTML = products.filter(p => (p.name||'').toLowerCase().includes(q) || (p.barcode||'').toLowerCase().includes(q)).map(p => `<div class="li"><div class="lm"><b>${esc(p.name)}</b><small>${tk(p.sellPrice)} ${p.barcode ? '· ' + esc(p.barcode) : ''}</small></div><div class="lv">${p.stock||0}</div></div>`).join('') || `<div class="empty">${t('noData')}</div>`; };
+  $('nSave').onclick = async () => {
+    const name = $('nName').value.trim(), price = Number($('nSell').value);
+    if (!name) return toast(t('nameRequired'), 'err');
+    if (price <= 0) return toast(t('invalidAmount'), 'err');
+    const rec = { id:uid('P'), name, barcode:$('nBar').value.trim(), sku:'', category:'', sellPrice:price, costPrice:Number($('nCost').value||0), stock:0, minStock:Number($('nMin').value||0), createdAt:new Date().toISOString() };
+    await idbPut('products', rec); await refresh();
+    toast(t('save') + ' ✓', 'ok');
+    await queueOp('product.save', Object.assign({}, rec, { shopId:S.shopId }));
+    $('nName').value = ''; $('nBar').value = ''; $('nSell').value = ''; $('nCost').value = '';
+    renderPage();
+  };
+}
+
+function pageExp() {
+  const list = S.data.expenses || [];
+  $('main').innerHTML = `<div class="card"><h2>${ico('plus')} ${t('newExpense')}</h2>
+    <label>${t('title')}</label><input id="eTitle"><label>${t('amount')}</label><input id="eAmt" type="number" step="0.01" min="0">
+    <button class="btn ok" id="eSave" style="margin-top:12px">${ico('check')} ${t('save')}</button>
+  </div>
+  <div class="card"><h2>${ico('wallet')} ${t('expenses')}</h2>
+    ${list.slice(0, 20).map(e => `<div class="li"><div class="lm"><b>${esc(e.title)}</b><small>${fmtDate(e.createdAt)}</small></div><div class="lv">-${tk(e.amount)}</div></div>`).join('') || `<div class="empty">${t('noData')}</div>`}
+  </div>`;
+  $('eSave').onclick = async () => {
+    const title = $('eTitle').value.trim(), amt = Number($('eAmt').value);
+    if (!title) return toast(t('nameRequired'), 'err');
+    if (amt <= 0) return toast(t('invalidAmount'), 'err');
+    const rec = { id:uid('EX'), title, category:'অন্যান্য', amount:amt, method:'cash', createdBy:S.user.id, createdAt:new Date().toISOString() };
+    await idbPut('expenses', rec);
+    await idbPut('cashTxn', { id:uid('CT'), type:'out', amount:amt, refType:'expense', refId:rec.id, note:title, createdBy:S.user.id, createdAt:rec.createdAt });
+    await refresh(); toast(t('save') + ' ✓', 'ok');
+    await queueOp('expense.create', rec);
+    $('eTitle').value = ''; $('eAmt').value = ''; renderPage();
+  };
+}
+
+function pageCust() {
+  const list = S.data.customers || [];
+  $('main').innerHTML = `<div class="card"><h2>${ico('plus')} ${t('newCustomer')}</h2>
+    <label>${t('name')}</label><input id="cN"><label>${t('phone')}</label><input id="cP" type="tel"><label>${t('address')}</label><input id="cA">
+    <button class="btn ok" id="cS" style="margin-top:12px">${ico('check')} ${t('save')}</button>
+  </div>
+  <div class="card"><h2>${ico('users')} ${t('customers')} (${list.length})</h2>
+    ${list.map(c => `<div class="li"><div class="lm"><b>${esc(c.name)}</b><small>${esc(c.phone||'')}</small></div>${Number(c.totalDue||0) ? `<div class="lv"><span class="tag warn">${tk(c.totalDue)}</span></div>` : ''}</div>`).join('') || `<div class="empty">${t('noData')}</div>`}
+  </div>`;
+  $('cS').onclick = async () => {
+    const name = $('cN').value.trim(); if (!name) return toast(t('nameRequired'), 'err');
+    const rec = { id:uid('C'), name, phone:$('cP').value.trim(), address:$('cA').value.trim(), totalDue:0, createdAt:new Date().toISOString() };
+    await idbPut('customers', rec); await refresh();
+    toast(t('save') + ' ✓', 'ok');
+    await queueOp('customer.save', rec);
+    $('cN').value = ''; $('cP').value = ''; $('cA').value = '';
+    renderPage();
+  };
+}
+
+function pageDue() {
+  const list = (S.data.customers || []).filter(c => Number(c.totalDue || 0) > 0);
+  $('main').innerHTML = `<div class="card"><h2>${ico('wallet')} ${t('due')} (${list.length})</h2>
+    ${list.map(c => `<div class="li"><div class="lm"><b>${esc(c.name)}</b><small>${esc(c.phone||'')}</small></div><div class="lv"><span class="tag warn">${tk(c.totalDue)}</span> <button class="btn sm" data-pay="${c.id}">${t('pay')}</button></div></div>`).join('') || `<div class="empty">${t('noData')}</div>`}
+  </div>`;
+  $('main').onclick = async e => {
+    const cid = e.target.dataset.pay; if (!cid) return;
+    const c = list.find(x => x.id === cid);
+    const amt = Number(prompt(t('amount') + '? (' + tk(c.totalDue) + ')'));
+    if (!amt || amt <= 0 || amt > Number(c.totalDue)) return toast(t('invalidAmount'), 'err');
+    c.totalDue = Number(c.totalDue) - amt;
+    await idbPut('customers', c);
+    await idbPut('cashTxn', { id:uid('CT'), type:'in', amount:amt, refType:'customer_payment', refId:cid, note:c.name + ' payment', createdBy:S.user.id, createdAt:new Date().toISOString() });
+    await refresh(); toast(t('save') + ' ✓', 'ok');
+    await queueOp('customer.pay', { customerId:cid, amount:amt });
+    renderPage();
+  };
+}
+
+function pageSup() {
+  const list = S.data.suppliers || [];
+  $('main').innerHTML = `<div class="card"><h2>${ico('plus')} ${t('newSupplier')}</h2>
+    <label>${t('name')}</label><input id="sN"><label>${t('phone')}</label><input id="sP"><label>${t('address')}</label><input id="sA">
+    <button class="btn ok" id="sS" style="margin-top:12px">${ico('check')} ${t('save')}</button>
+  </div>
+  <div class="card"><h2>${ico('users')} ${t('suppliers')} (${list.length})</h2>
+    ${list.map(s => `<div class="li"><div class="lm"><b>${esc(s.name)}</b><small>${esc(s.phone||'')}</small></div>${Number(s.totalDue||0) ? `<div class="lv"><span class="tag warn">${tk(s.totalDue)}</span></div>` : ''}</div>`).join('') || `<div class="empty">${t('noData')}</div>`}
+  </div>`;
+  $('sS').onclick = async () => {
+    const name = $('sN').value.trim(); if (!name) return toast(t('nameRequired'), 'err');
+    const rec = { id:uid('SU'), name, phone:$('sP').value.trim(), address:$('sA').value.trim(), totalDue:0, createdAt:new Date().toISOString() };
+    await idbPut('suppliers', rec); await refresh();
+    toast(t('save') + ' ✓', 'ok');
+    await queueOp('supplier.save', rec);
+    $('sN').value = ''; $('sP').value = ''; $('sA').value = '';
+    renderPage();
+  };
+}
+
+function pageCash() {
+  const txns = S.data.cashTxn || [], today = dayKey(new Date());
+  const tT = txns.filter(x => dayKey(x.createdAt) === today);
+  const inS = tT.filter(x => x.type === 'in').reduce((n, x) => n + Number(x.amount||0), 0);
+  const outS = tT.filter(x => x.type === 'out').reduce((n, x) => n + Number(x.amount||0), 0);
+  const op = Number(cfg.cashOpening || 0);
+  $('main').innerHTML = `<div class="card"><h2>${ico('wallet')} ${t('cashbox')} — ${today}</h2>
+    <div class="grid">
+      <div class="sc"><div class="si">${ico('home')}</div><div class="sl">${t('opening')}</div><div class="sv">${tk(op)}</div></div>
+      <div class="sc ok"><div class="si">${ico('plus')}</div><div class="sl">${t('cashIn')}</div><div class="sv">${tk(inS)}</div></div>
+      <div class="sc warn"><div class="si">${ico('wallet')}</div><div class="sl">${t('cashOut')}</div><div class="sv">${tk(outS)}</div></div>
+      <div class="sc"><div class="si">${ico('wallet')}</div><div class="sl">${t('balance')}</div><div class="sv">${tk(op+inS-outS)}</div></div>
+    </div>
+  </div>
+  <div class="card"><h2>${ico('plus')} ${t('cashIn')} / ${t('cashOut')}</h2>
+    <label>${t('method')}</label><select id="cbT"><option value="in">${t('cashIn')}</option><option value="out">${t('cashOut')}</option></select>
+    <label>${t('amount')}</label><input id="cbA" type="number" step="0.01" min="0">
+    <label>${t('reason')}</label><input id="cbN">
+    <button class="btn ok" id="cbS" style="margin-top:12px">${ico('check')} ${t('save')}</button>
+  </div>
+  <div class="card"><h2>${ico('sheet')} ${t('cashbox')} ${today}</h2>
+    ${tT.map(x => `<div class="li"><div class="lm"><b>${x.type==='in'?'➕':'➖'} ${esc(x.note||'')}</b><small>${fmtDate(x.createdAt)}</small></div><div class="lv" style="color:${x.type==='in'?'var(--ok)':'var(--warn)'}">${x.type==='in'?'+':'-'}${tk(x.amount)}</div></div>`).join('') || `<div class="empty">${t('noData')}</div>`}
+  </div>`;
+  $('cbS').onclick = async () => {
+    const type = $('cbT').value, amt = Number($('cbA').value);
+    if (!(amt > 0)) return toast(t('invalidAmount'), 'err');
+    const rec = { id:uid('CT'), type, amount:amt, refType:'manual', refId:'', note:$('cbN').value.trim()||type, createdBy:S.user.id, createdAt:new Date().toISOString() };
+    await idbPut('cashTxn', rec); await refresh();
+    toast(t('save') + ' ✓', 'ok');
+    await queueOp('cash.create', rec);
+    $('cbA').value = ''; $('cbN').value = '';
+    renderPage();
+  };
+}
+
+function pageInv() {
+  const list = (S.data.sales || []).slice(0, 50);
+  $('main').innerHTML = `<div class="card"><h2>${ico('sheet')} ${t('invoices')}</h2>
+    ${list.map(s => `<div class="li"><div class="lm"><b>${esc(s.invoiceNo||'')}</b><small>${esc(s.customerName||t('cash'))} · ${fmtDate(s.createdAt)}</small></div><div class="lv">${tk(s.total)}</div></div>`).join('') || `<div class="empty">${t('noData')}</div>`}
+  </div>`;
+}
+
+function pageRpt() {
+  const sales = S.data.sales || [], exp = S.data.expenses || [];
+  const tS = sales.reduce((n, s) => n + Number(s.total||0), 0);
+  const tE = exp.reduce((n, e) => n + Number(e.amount||0), 0);
+  const tC = sales.reduce((n, s) => n + Number(s.cost||0), 0);
+  $('main').innerHTML = `<div class="card"><h2>${ico('sheet')} ${t('reports')}</h2>
+    <div class="grid">
+      <div class="sc"><div class="si">${ico('cart')}</div><div class="sl">${t('totalSales')}</div><div class="sv">${tk(tS)}</div></div>
+      <div class="sc"><div class="si">${ico('wallet')}</div><div class="sl">${t('expense')}</div><div class="sv">${tk(tE)}</div></div>
+      <div class="sc ok"><div class="si">${ico('check')}</div><div class="sl">${t('profit')}</div><div class="sv">${tk(tS-tC-tE)}</div></div>
+    </div>
+  </div>`;
+}
+
+function pageBar() {
+  $('main').innerHTML = `<div class="card"><h2>${ico('scan')} ${t('barcode')}</h2>
+    <label>${t('barcode2')}</label><input id="bIn" placeholder="${t('barcode2')}">
+    <button class="btn" id="bF" style="margin-top:8px">${ico('scan')} ${t('search')}</button>
+    <div id="bR" style="margin-top:12px"></div>
+  </div>`;
+  $('bF').onclick = () => {
+    const code = $('bIn').value.trim();
+    const p = (S.data.products || []).find(x => x.barcode === code || x.sku === code);
+    $('bR').innerHTML = p ? `<div class="card" style="background:var(--card2);margin:0"><b>${esc(p.name)}</b><br>${t('sellPrice')}: ${tk(p.sellPrice)} · ${t('stock2')}: ${p.stock||0}</div>` : `<div class="empty">${t('noData')}</div>`;
+  };
+}
+
+function pageCalc() {
+  $('main').innerHTML = `<div class="card"><h2>${ico('calc')} ${t('calculator')}</h2>
+    <div class="cdisp" id="calcBox"><div class="e"></div><div class="r">0</div></div>
+    <div class="cgrid">
+      <button class="cbtn clr" data-c="C">C</button><button class="cbtn" data-c="⌫">⌫</button><button class="cbtn" data-c="%">%</button><button class="cbtn op" data-c="÷">÷</button>
+      <button class="cbtn" data-c="7">7</button><button class="cbtn" data-c="8">8</button><button class="cbtn" data-c="9">9</button><button class="cbtn op" data-c="×">×</button>
+      <button class="cbtn" data-c="4">4</button><button class="cbtn" data-c="5">5</button><button class="cbtn" data-c="6">6</button><button class="cbtn op" data-c="-">−</button>
+      <button class="cbtn" data-c="1">1</button><button class="cbtn" data-c="2">2</button><button class="cbtn" data-c="3">3</button><button class="cbtn op" data-c="+">+</button>
+      <button class="cbtn" data-c="0">0</button><button class="cbtn" data-c=".">.</button><button class="cbtn eq" data-c="=">=</button>
+    </div>
+  </div>`;
+  const render = () => { const b = $('calcBox'); if (!b) return; b.querySelector('.e').textContent = S.calc.expr || ' '; b.querySelector('.r').textContent = S.calc.result; };
+  render();
+  const evalExpr = expr => { if (!expr) return '0'; try { let e = expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/%/g,'/100'); if (!/^[\d+\-*/().\s]+$/.test(e)) return null; const r = Function('"use strict";return ('+e+')')(); if (!isFinite(r)) return null; return String(Math.round(r*1000000)/1000000); } catch { return null; } };
+  $('main').querySelectorAll('.cbtn').forEach(b => {
+    b.onclick = () => {
+      const d = b.dataset.c, ops = ['+','-','×','÷','%'];
+      if (d === 'C') { S.calc.expr = ''; S.calc.result = '0'; }
+      else if (d === '⌫') { S.calc.expr = S.calc.expr.slice(0,-1); S.calc.result = evalExpr(S.calc.expr)||'0'; }
+      else if (d === '=') { const r = evalExpr(S.calc.expr); if (r!==null) { S.calc.expr = r; S.calc.result = r; } }
+      else if (ops.includes(d) && S.calc.expr && ops.includes(S.calc.expr.slice(-1))) { S.calc.expr = S.calc.expr.slice(0,-1)+d; S.calc.result = evalExpr(S.calc.expr)||'0'; }
+      else { S.calc.expr += d; S.calc.result = evalExpr(S.calc.expr)||'0'; }
+      render();
+    };
+  });
+}
+
+function pageNotif() {
+  const list = S.data.notifications || [];
+  $('main').innerHTML = `<div class="card"><h2>${ico('info')} ${t('notifications')}</h2>
+    ${list.map(n => `<div class="li"><div class="lm"><b>${esc(n.title||'')}</b><small>${esc(n.message||'')} · ${fmtDate(n.createdAt)}</small></div></div>`).join('') || `<div class="empty">${t('noData')}</div>`}
+  </div>`;
+}
+
+function pageUsers() {
+  if (S.user.role !== 'admin') { $('main').innerHTML = `<div class="card"><div class="empty">Admin only</div></div>`; return; }
+  $('main').innerHTML = `<div class="card"><h2>${ico('users')} ${t('users')}</h2><div class="empty">${t('loading')}</div></div>`;
+  (async () => {
+    try {
+      const list = await api('users.list');
+      $('main').innerHTML = `<div class="card"><h2>${ico('users')} ${t('users')} (${list.length})</h2>
+        ${list.map(u => `<div class="li"><div class="lm"><b>${esc(u.username)}</b><small>${esc(u.email)} · ${esc(u.role)}</small></div><div class="lv"><span class="tag ${u.status==='active'?'ok':u.status==='pending'?'warn':''}">${esc(u.status)}</span>${u.status==='pending'?`<button class="btn sm" data-ap="${u.id}">${t('approve')}</button>`:''}${u.status==='active'&&u.role!=='admin'?`<button class="btn sm ghost" data-su="${u.id}">${t('suspend')}</button>`:''}</div></div>`).join('')}
+      </div>`;
+      $('main').onclick = async e => {
+        const ap = e.target.dataset.ap, su = e.target.dataset.su;
+        if (ap) { await api('users.setStatus', { id:ap, status:'active' }); toast('✓','ok'); pageUsers(); }
+        if (su) { await api('users.setStatus', { id:su, status:'suspended' }); toast('✓','ok'); pageUsers(); }
+      };
+    } catch (e) { $('main').innerHTML = `<div class="card"><div class="empty">${esc(e.message)}</div></div>`; }
+  })();
+}
+
+function pageShops() {
+  $('main').innerHTML = `<div class="card"><h2>${ico('box')} ${t('shops')} (${S.shops.length})</h2>
+    ${S.shops.map(s => `<div class="li"><div class="lm"><b>${esc(s.name)}</b></div><div class="lv">${s.id===S.shopId?`<span class="tag ok">${t('active')}</span>`:''}</div></div>`).join('')}
+  </div>`;
+}
+
+function pageSet() {
+  $('main').innerHTML = `<div class="card"><h2>${ico('cog')} ${t('settings')}</h2>
+    <label>${t('shopName')}</label><input id="stShop" value="${esc(S.data.shop?.name||cfg.shopName||'')}">
+    <label>${t('address')}</label><input id="stAddr" value="${esc(S.data.shop?.address||cfg.shopAddress||'')}">
+    <label>${t('phone')}</label><input id="stPhone" value="${esc(S.data.shop?.phone||cfg.shopPhone||'')}">
+    <label>Opening cash (৳)</label><input id="stCash" type="number" value="${Number(cfg.cashOpening||0)}">
+    <button class="btn ok" id="stSave" style="margin-top:12px">${ico('check')} ${t('saveSettings')}</button>
+  </div>
+  <div class="card"><h2>${ico('globe')} ${t('language')}</h2>
+    <div style="display:flex;gap:8px"><button class="btn ${cfg.lang==='bn'?'':'ghost'}" data-lang="bn">বাংলা</button><button class="btn ${cfg.lang==='en'?'':'ghost'}" data-lang="en">English</button></div>
+  </div>
+  <div class="card"><h2>${ico('moon')} ${t('theme')}</h2>
+    <div style="display:flex;gap:8px"><button class="btn ${!cfg.dark?'':'ghost'}" data-th="light">${t('lightMode')}</button><button class="btn ${cfg.dark?'':'ghost'}" data-th="dark">${t('darkMode')}</button></div>
+  </div>`;
+  $('stSave').onclick = async () => {
+    cfg.shopName = $('stShop').value.trim() || 'Smart Shop'; cfg.shopAddress = $('stAddr').value.trim(); cfg.shopPhone = $('stPhone').value.trim(); cfg.cashOpening = Number($('stCash').value||0);
+    saveCfg();
+    if (S.shopId && navigator.onLine) { try { await api('shops.save', { id:S.shopId, name:cfg.shopName, address:cfg.shopAddress, phone:cfg.shopPhone, receiptFooter:'ধন্যবাদ!' }); } catch(_){} }
+    toast(t('save') + ' ✓', 'ok'); renderApp();
+  };
+  $('main').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { cfg.lang = b.dataset.lang; saveCfg(); renderApp(); });
+  $('main').querySelectorAll('[data-th]').forEach(b => b.onclick = () => { cfg.dark = b.dataset.th === 'dark'; saveCfg(); renderApp(); });
+}
+
+/* ============ Network ============ */
+window.addEventListener('online', () => { updateBadge(); toast('Online', 'ok', 2000); setTimeout(() => syncNow(true), 500); });
+window.addEventListener('offline', () => { updateBadge(); toast('Offline mode — কাজ করবে', 'warn', 2500); });
+
+/* ============ Service Worker (offline app shell) ============ */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW:', e));
+  });
+}
+
+/* ============ Init ============ */
+(async function init() {
+  if (S.token && S.user) {
+    await boot();
+  } else {
+    renderAuth('login');
+  }
+})();
 </script>
 </body>
 </html>
