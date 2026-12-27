@@ -1,7 +1,7 @@
 {
-  "name": "Smart Shop Management Pro — Ultimate",
+  "name": "Smart Shop Pro — Ultimate",
   "short_name": "SmartShop",
-  "description": "সম্পূর্ণ POS + Accounting + Multi-Shop + Camera Barcode + Thermal Print",
+  "description": "Complete business management — offline-first PWA",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -12,6 +12,5 @@
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
-  ],
-  "categories": ["business", "finance", "productivity"]
+  ]
 }
