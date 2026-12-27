@@ -1,7 +1,6 @@
 {
-  "name": "Smart Shop Pro — Ultimate",
+  "name": "Smart Shop Pro",
   "short_name": "SmartShop",
-  "description": "Complete business management — offline-first PWA",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
