@@ -1,9 +1,14 @@
-const CACHE = 'smartshop-v3';
-const STATIC = ['./', './index.html', './manifest.json'];
+const CACHE = 'smartshop-shell-v1';
+const SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(STATIC).catch(()=>{})).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => Promise.allSettled(SHELL.map(f => c.add(f))))
+      .then(() => self.skipWaiting())
+  );
 });
+
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
@@ -11,21 +16,18 @@ self.addEventListener('activate', e => {
       .then(() => self.clients.claim())
   );
 });
+
+// ⚠️ fetch handler থাকা আবশ্যক — Android Chrome এ PWA ইনস্টলের জন্য
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+
+  // Google Apps Script রিকোয়েস্ট ক্যাশ করবেন না
   const url = new URL(e.request.url);
-  if (url.hostname.includes('google.com') && url.pathname.includes('/macros/')) return;
-  if (url.hostname.includes('googleapis.com')) return;
+  if (url.hostname.includes('google.com') || url.hostname.includes('googleusercontent.com')) {
+    return;
+  }
+
   e.respondWith(
-    caches.match(e.request).then(cached => {
-      const fetchPromise = fetch(e.request).then(res => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const clone = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, clone));
-        }
-        return res;
-      }).catch(() => cached);
-      return cached || fetchPromise;
-    })
+    caches.match(e.request).then(cached => cached || fetch(e.request).catch(() => cached))
   );
 });
