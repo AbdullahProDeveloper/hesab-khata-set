@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8f1832">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Smart Shop Pro</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f0f4f8;--card:#fff;--card2:#f8fafc;--ink:#0f172a;--ink2:#334155;--mute:#64748b;--line:#e2e8f0;--primary:#8f1832;--primary2:#5c0f22;--gold:#f59e0b;--ok:#059669;--okbg:#d1fae5;--warn:#dc2626;--warnbg:#fee2e2;--info:#0284c7;--infobg:#dbeafe;--r:14px;--sh:0 4px 12px rgba(15,23,42,.1);color-scheme:light}
@@ -15,13 +18,12 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 'Hind Siliguri',system-
 button,input,select,textarea{font:inherit}
 .ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* Header */
 .hdr{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 12px rgba(0,0,0,.25);border-bottom:3px double var(--gold)}
 .hdr .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .hdr .brand .logo{width:36px;height:36px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#14262b;font-weight:700;font-size:16px;flex-shrink:0}
 .hdr .brand .txt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdr .brand .txt small{display:block;font-size:11px;opacity:.85}
-.hdr .act{display:flex;gap:6px}
+.hdr .act{display:flex;gap:6px;align-items:center}
 .hdr .ib{width:36px;height:36px;border-radius:10px;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .15s}
 .hdr .ib:hover{background:rgba(255,255,255,.3)}
 .hdr .ib:active{transform:scale(.92)}
@@ -30,7 +32,6 @@ button,input,select,textarea{font:inherit}
 #syncDot.pending{background:#fbbf24;animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
 
-/* Drawer */
 .drawer{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s}
 .drawer.open{pointer-events:auto;opacity:1}
 .drawer .bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
@@ -47,16 +48,12 @@ button,input,select,textarea{font:inherit}
 .mi.danger{color:var(--warn)}
 .mi.danger .ico{color:var(--warn)}
 
-/* Main */
 .main{padding:14px 12px 90px;max-width:1200px;margin:0 auto}
-
-/* Card */
 .card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--line);animation:ci .3s both}
 @keyframes ci{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .card h2{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .card h2 .ico{color:var(--primary)}
 
-/* Stats */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
 .sc{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 12px;cursor:pointer;transition:transform .2s,box-shadow .2s}
@@ -67,7 +64,6 @@ button,input,select,textarea{font:inherit}
 .sc.ok .si{background:var(--okbg);color:var(--ok)}.sc.ok .sv{color:var(--ok)}
 .sc.warn .si{background:var(--warnbg);color:var(--warn)}.sc.warn .sv{color:var(--warn)}
 
-/* Hero */
 .hero{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:0;padding:24px 20px;position:relative;overflow:hidden}
 .hero::after{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.3),transparent 70%)}
 .hero .hl{font-size:13px;opacity:.9}
@@ -76,7 +72,6 @@ button,input,select,textarea{font:inherit}
 .hero .hc{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .hero .chip{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}
 
-/* Form */
 label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin:10px 0 4px}
 input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(143,24,50,.15);outline:none}
@@ -91,7 +86,6 @@ textarea{resize:vertical;min-height:60px}
 .btn.ok{background:var(--ok)}
 .btn.warn{background:var(--warn)}
 
-/* List */
 .li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .li:last-child{border-bottom:0}
 .li .lm{flex:1;min-width:0}
@@ -103,9 +97,7 @@ textarea{resize:vertical;min-height:60px}
 .tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--card2);border:1px solid var(--line);color:var(--mute)}
 .tag.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
 .tag.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
-.tag.info{background:var(--infobg);color:var(--info);border-color:transparent}
 
-/* Auth */
 .auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,var(--primary),var(--primary2))}
 .authc{background:var(--card);border-radius:20px;padding:28px 24px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .authc h1{font-size:24px;margin-bottom:4px;color:var(--primary)}
@@ -114,7 +106,6 @@ textarea{resize:vertical;min-height:60px}
 .atabs button{flex:1;background:transparent;border:0;padding:9px;border-radius:8px;color:var(--mute);font-weight:600;font-size:13px;cursor:pointer}
 .atabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 
-/* Toast */
 #toasts{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;width:min(92vw,400px);pointer-events:none}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.15);animation:ti .3s;font-size:14px;font-weight:500}
 .toast.out{animation:to .25s forwards}
@@ -124,14 +115,12 @@ textarea{resize:vertical;min-height:60px}
 @keyframes ti{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
 @keyframes to{to{opacity:0;transform:translateY(-20px)}}
 
-/* Bottom nav */
 .bnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:30;box-shadow:0 -4px 20px rgba(0,0,0,.08)}
 @media(min-width:768px){.bnav{display:none}}
 .bnav button{flex:1;background:transparent;border:0;padding:8px 4px 6px;color:var(--mute);font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border-top:3px solid transparent}
 .bnav button .ico{width:20px;height:20px}
 .bnav button.on{color:var(--primary);border-color:var(--primary)}
 
-/* Calc */
 .cdisp{background:var(--ink);color:#fff;padding:20px;border-radius:14px;text-align:right;margin-bottom:12px;min-height:90px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
 .cdisp .e{font-size:13px;opacity:.7;font-family:monospace;min-height:18px}
 .cdisp .r{font-size:2rem;font-weight:700;font-family:monospace}
@@ -143,14 +132,7 @@ textarea{resize:vertical;min-height:60px}
 .cbtn.eq{background:var(--ok);color:#fff;grid-column:span 2}
 .cbtn.clr{background:var(--warn);color:#fff}
 
-/* Modal */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;animation:fi .2s}
-@keyframes fi{from{opacity:0}to{opacity:1}}
-.mbox{background:var(--card);border-radius:16px;padding:20px;width:min(520px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-.mbox h3{font-size:17px;margin-bottom:12px}
-
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;inset:0;background:#fff;color:#000;padding:20px}}
 </style>
 </head>
 <body>
@@ -164,12 +146,10 @@ textarea{resize:vertical;min-height:60px}
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.4"/><path d="M17.5 13.5A6.5 6.5 0 0 1 22 20"/></symbol>
 <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16M15 4v16"/></symbol>
 <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 12h10"/></symbol>
-<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v5H7z"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r=".8" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".8" fill="currentColor" stroke="none"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h.01M8 14h2M12 14h2M16 14h.01M8 18h6M16 18h.01"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
@@ -181,16 +161,17 @@ textarea{resize:vertical;min-height:60px}
 </svg>
 
 <div id="app"></div>
-<div id="printArea" style="display:none"></div>
 <div id="toasts"></div>
 
 <script>
 /* ============================================================
-   SMART SHOP PRO — FINAL PRODUCTION FRONTEND
+   SMART SHOP PRO — GITHUB PAGES EDITION (JSONP)
+   CORS-free · Works from any domain
    ============================================================ */
+
 const API_URL = 'https://script.google.com/macros/s/AKfycbwh7kbnF_MtgOT711l6cUQPfDbovwpF0WLYL2Ct4mpyOTNxpabNtfY_lIBQUKmL5tjX/exec';
 
-const CFG_DEF = { lang:'bn', dark:false, shopName:'Smart Shop Pro', shopAddress:'', shopPhone:'', shopLogo:'', receiptFooter:'ধন্যবাদ!', cashOpening:0 };
+const CFG_DEF = { lang:'bn', dark:false, shopName:'Smart Shop Pro', shopAddress:'', shopPhone:'', receiptFooter:'ধন্যবাদ!', cashOpening:0 };
 let cfg = Object.assign({}, CFG_DEF, JSON.parse(localStorage.getItem('cfg') || '{}'));
 const saveCfg = () => localStorage.setItem('cfg', JSON.stringify(cfg));
 
@@ -207,12 +188,11 @@ const S = {
 
 /* ============ i18n ============ */
 const I = {
-  bn:{dashboard:'ড্যাশবোর্ড',sales:'বিক্রি',purchases:'ক্রয়',stock:'স্টক',expenses:'খরচ',customers:'কাস্টমার',due:'বাকি',suppliers:'সাপ্লায়ার',cashbox:'ক্যাশবক্স',invoices:'ইনভয়েস',reports:'রিপোর্ট',barcode:'বারকোড',calculator:'ক্যালকুলেটর',notifications:'নোটিফিকেশন',users:'ইউজার',shops:'দোকান',settings:'সেটিংস',logout:'লগআউট',todaySales:'আজকের বিক্রি',cash:'নগদ',credit:'বাকি',mobile:'মোবাইল',expense:'খরচ',profit:'লাভ',totalDue:'মোট বাকি',totalSales:'মোট বিক্রি',newSale:'নতুন বিক্রি',addToCart:'কার্টে যোগ',product:'পণ্য',qty:'পরিমাণ',subtotal:'উপমোট',discount:'ছাড়',total:'মোট',customerName:'কাস্টমার নাম',mobileNo:'মোবাইল',method:'পেমেন্ট',completeSale:'বিক্রি সম্পন্ন',cartEmpty:'কার্ট খালি',newExpense:'নতুন খরচ',title:'বিবরণ',category:'ক্যাটাগরি',amount:'পরিমাণ',save:'সেভ',newCustomer:'নতুন কাস্টমার',name:'নাম',phone:'মোবাইল',address:'ঠিকানা',newSupplier:'নতুন সাপ্লায়ার',newProduct:'নতুন পণ্য',barcode2:'বারকোড',sellPrice:'বিক্রয়মূল্য',costPrice:'ক্রয়মূল্য',minStock:'সর্বনিম্ন স্টক',stock2:'স্টক',pay:'জমা নিন',newPurchase:'নতুন ক্রয়',supplier:'সাপ্লায়ার',paid:'পরিশোধ',cashIn:'ক্যাশ জমা',cashOut:'ক্যাশ উত্তোলন',reason:'কারণ',saveSettings:'সেটিংস সেভ',installApp:'অ্যাপ ইনস্টল',language:'ভাষা',theme:'থিম',lightMode:'লাইট',darkMode:'ডার্ক',receipt:'রসিদ',print:'প্রিন্ট',login:'লগইন',register:'রেজিস্টার',username:'ইউজারনেম',email:'ইমেইল',password:'পাসওয়ার্ড',shopName:'দোকানের নাম',welcome:'স্বাগতম',noData:'কোনো ডেটা নেই',loading:'লোড হচ্ছে...',syncSuccess:'সিঙ্ক সফল',syncFailed:'সিঙ্ক ব্যর্থ',saleSaved:'বিক্রি সেভ হয়েছে',stockNo:'স্টক নেই',nameRequired:'নাম দিন',invalidAmount:'পরিমাণ ভুল',offline:'অফলাইন',online:'অনলাইন',pending:'সিঙ্ক বাকি',lowStock:'স্টক কম',topProducts:'টপ প্রোডাক্ট',recentSales:'সাম্প্রতিক বিক্রি',payCash:'নগদ',payCredit:'বাকি',payMobile:'মোবাইল',active:'সক্রিয়',approve:'অনুমোদন',suspend:'সাসপেন্ড',opening:'ওপেনিং',balance:'ব্যালেন্স',search:'খুঁজুন...',addNew:'নতুন যোগ করুন',invoiceNo:'ইনভয়েস',date:'তারিখ',paidAmount:'পরিশোধিত',dueAmount:'বাকি',thanks:'ধন্যবাদ!'},
-  en:{dashboard:'Dashboard',sales:'Sales',purchases:'Purchases',stock:'Stock',expenses:'Expenses',customers:'Customers',due:'Due',suppliers:'Suppliers',cashbox:'Cashbox',invoices:'Invoices',reports:'Reports',barcode:'Barcode',calculator:'Calculator',notifications:'Notifications',users:'Users',shops:'Shops',settings:'Settings',logout:'Logout',todaySales:"Today's Sales",cash:'Cash',credit:'Credit',mobile:'Mobile',expense:'Expense',profit:'Profit',totalDue:'Total Due',totalSales:'Total Sales',newSale:'New Sale',addToCart:'Add to Cart',product:'Product',qty:'Qty',subtotal:'Subtotal',discount:'Discount',total:'Total',customerName:'Customer Name',mobileNo:'Mobile',method:'Payment',completeSale:'Complete Sale',cartEmpty:'Cart empty',newExpense:'New Expense',title:'Title',category:'Category',amount:'Amount',save:'Save',newCustomer:'New Customer',name:'Name',phone:'Phone',address:'Address',newSupplier:'New Supplier',newProduct:'New Product',barcode2:'Barcode',sellPrice:'Sell Price',costPrice:'Cost Price',minStock:'Min Stock',stock2:'Stock',pay:'Pay',newPurchase:'New Purchase',supplier:'Supplier',paid:'Paid',cashIn:'Cash In',cashOut:'Cash Out',reason:'Reason',saveSettings:'Save Settings',installApp:'Install App',language:'Language',theme:'Theme',lightMode:'Light',darkMode:'Dark',receipt:'Receipt',print:'Print',login:'Login',register:'Register',username:'Username',email:'Email',password:'Password',shopName:'Shop Name',welcome:'Welcome',noData:'No data',loading:'Loading...',syncSuccess:'Sync success',syncFailed:'Sync failed',saleSaved:'Sale saved',stockNo:'Out of stock',nameRequired:'Name required',invalidAmount:'Invalid amount',offline:'Offline',online:'Online',pending:'Pending sync',lowStock:'Low stock',topProducts:'Top Products',recentSales:'Recent Sales',payCash:'Cash',payCredit:'Credit',payMobile:'Mobile',active:'Active',approve:'Approve',suspend:'Suspend',opening:'Opening',balance:'Balance',search:'Search...',addNew:'Add New',invoiceNo:'Invoice',date:'Date',paidAmount:'Paid',dueAmount:'Due',thanks:'Thank you!'}
+  bn:{dashboard:'ড্যাশবোর্ড',sales:'বিক্রি',purchases:'ক্রয়',stock:'স্টক',expenses:'খরচ',customers:'কাস্টমার',due:'বাকি',suppliers:'সাপ্লায়ার',cashbox:'ক্যাশবক্স',invoices:'ইনভয়েস',reports:'রিপোর্ট',barcode:'বারকোড',calculator:'ক্যালকুলেটর',notifications:'নোটিফিকেশন',users:'ইউজার',shops:'দোকান',settings:'সেটিংস',logout:'লগআউট',todaySales:'আজকের বিক্রি',cash:'নগদ',credit:'বাকি',mobile:'মোবাইল',expense:'খরচ',profit:'লাভ',totalDue:'মোট বাকি',totalSales:'মোট বিক্রি',newSale:'নতুন বিক্রি',addToCart:'কার্টে যোগ',product:'পণ্য',qty:'পরিমাণ',subtotal:'উপমোট',discount:'ছাড়',total:'মোট',customerName:'কাস্টমার নাম',mobileNo:'মোবাইল',method:'পেমেন্ট',completeSale:'বিক্রি সম্পন্ন',cartEmpty:'কার্ট খালি',newExpense:'নতুন খরচ',title:'বিবরণ',category:'ক্যাটাগরি',amount:'পরিমাণ',save:'সেভ',newCustomer:'নতুন কাস্টমার',name:'নাম',phone:'মোবাইল',address:'ঠিকানা',newSupplier:'নতুন সাপ্লায়ার',newProduct:'নতুন পণ্য',barcode2:'বারকোড',sellPrice:'বিক্রয়মূল্য',costPrice:'ক্রয়মূল্য',minStock:'সর্বনিম্ন স্টক',stock2:'স্টক',pay:'জমা নিন',newPurchase:'নতুন ক্রয়',supplier:'সাপ্লায়ার',paid:'পরিশোধ',cashIn:'ক্যাশ জমা',cashOut:'ক্যাশ উত্তোলন',reason:'কারণ',saveSettings:'সেটিংস সেভ',installApp:'অ্যাপ ইনস্টল',language:'ভাষা',theme:'থিম',lightMode:'লাইট',darkMode:'ডার্ক',login:'লগইন',register:'রেজিস্টার',username:'ইউজারনেম',email:'ইমেইল',password:'পাসওয়ার্ড',shopName:'দোকানের নাম',welcome:'স্বাগতম',noData:'কোনো ডেটা নেই',loading:'লোড হচ্ছে...',syncSuccess:'সিঙ্ক সফল',syncFailed:'সিঙ্ক ব্যর্থ',saleSaved:'বিক্রি সেভ হয়েছে',stockNo:'স্টক নেই',nameRequired:'নাম দিন',invalidAmount:'পরিমাণ ভুল',offline:'অফলাইন',online:'অনলাইন',pending:'সিঙ্ক বাকি',lowStock:'স্টক কম',recentSales:'সাম্প্রতিক বিক্রি',payCash:'নগদ',payCredit:'বাকি',payMobile:'মোবাইল',active:'সক্রিয়',approve:'অনুমোদন',suspend:'সাসপেন্ড',opening:'ওপেনিং',balance:'ব্যালেন্স',search:'খুঁজুন...',invoiceNo:'ইনভয়েস',date:'তারিখ',paidAmount:'পরিশোধিত',dueAmount:'বাকি',forgotPw:'পাসওয়ার্ড ভুলে গেছেন?'},
+  en:{dashboard:'Dashboard',sales:'Sales',purchases:'Purchases',stock:'Stock',expenses:'Expenses',customers:'Customers',due:'Due',suppliers:'Suppliers',cashbox:'Cashbox',invoices:'Invoices',reports:'Reports',barcode:'Barcode',calculator:'Calculator',notifications:'Notifications',users:'Users',shops:'Shops',settings:'Settings',logout:'Logout',todaySales:"Today's Sales",cash:'Cash',credit:'Credit',mobile:'Mobile',expense:'Expense',profit:'Profit',totalDue:'Total Due',totalSales:'Total Sales',newSale:'New Sale',addToCart:'Add to Cart',product:'Product',qty:'Qty',subtotal:'Subtotal',discount:'Discount',total:'Total',customerName:'Customer Name',mobileNo:'Mobile',method:'Payment',completeSale:'Complete Sale',cartEmpty:'Cart empty',newExpense:'New Expense',title:'Title',category:'Category',amount:'Amount',save:'Save',newCustomer:'New Customer',name:'Name',phone:'Phone',address:'Address',newSupplier:'New Supplier',newProduct:'New Product',barcode2:'Barcode',sellPrice:'Sell Price',costPrice:'Cost Price',minStock:'Min Stock',stock2:'Stock',pay:'Pay',newPurchase:'New Purchase',supplier:'Supplier',paid:'Paid',cashIn:'Cash In',cashOut:'Cash Out',reason:'Reason',saveSettings:'Save Settings',installApp:'Install App',language:'Language',theme:'Theme',lightMode:'Light',darkMode:'Dark',login:'Login',register:'Register',username:'Username',email:'Email',password:'Password',shopName:'Shop Name',welcome:'Welcome',noData:'No data',loading:'Loading...',syncSuccess:'Sync success',syncFailed:'Sync failed',saleSaved:'Sale saved',stockNo:'Out of stock',nameRequired:'Name required',invalidAmount:'Invalid amount',offline:'Offline',online:'Online',pending:'Pending sync',lowStock:'Low stock',recentSales:'Recent Sales',payCash:'Cash',payCredit:'Credit',payMobile:'Mobile',active:'Active',approve:'Approve',suspend:'Suspend',opening:'Opening',balance:'Balance',search:'Search...',invoiceNo:'Invoice',date:'Date',paidAmount:'Paid',dueAmount:'Due',forgotPw:'Forgot password?'}
 };
 const t = k => (I[cfg.lang] && I[cfg.lang][k]) || I.bn[k] || k;
 
-/* ============ Helpers ============ */
 const $ = id => document.getElementById(id);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -279,28 +259,45 @@ async function refresh() {
   S.data.shop = (await idbAll('shops')).find(s => s.id === S.shopId) || null;
 }
 
-/* ============ API ============ */
-async function api(action, payload) {
+/* ============ JSONP API (CORS-safe, GitHub-ready) ============ */
+let cbSeq = 0;
+function api(action, payload) {
   payload = payload || {};
-  const body = Object.assign({ action: action, token: S.token, shopId: S.shopId }, payload);
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(body)
-    }).then(r => r.json());
-    if (!res.ok) {
-      if (res.code === 'unauthorized') { logoutLocal(); throw new Error('Session expired'); }
-      throw new Error(res.error || 'API error');
-    }
-    return res.data;
-  } catch (e) {
-    throw e;
-  }
+  return new Promise((resolve, reject) => {
+    const cb = 'cb_' + Date.now() + '_' + (++cbSeq);
+    const body = JSON.stringify(Object.assign({ action: action, token: S.token, shopId: S.shopId }, payload));
+    const url = API_URL + '?callback=' + cb + '&body=' + encodeURIComponent(body);
+    const script = document.createElement('script');
+    script.src = url;
+    script.async = true;
+    let done = false;
+    const timeout = setTimeout(() => {
+      if (done) return; done = true;
+      delete window[cb]; script.remove();
+      reject(new Error('Request timeout'));
+    }, 30000);
+    window[cb] = function (res) {
+      if (done) return; done = true;
+      clearTimeout(timeout);
+      delete window[cb]; script.remove();
+      if (!res) return reject(new Error('Empty response'));
+      if (!res.ok) {
+        if (res.code === 'unauthorized') { logoutLocal(); reject(new Error('Session expired')); return; }
+        return reject(new Error(res.error || 'API error'));
+      }
+      resolve(res.data);
+    };
+    script.onerror = function () {
+      if (done) return; done = true;
+      clearTimeout(timeout);
+      delete window[cb]; script.remove();
+      reject(new Error('Network error'));
+    };
+    document.body.appendChild(script);
+  });
 }
 
-/* ============ Queue ============ */
+/* ============ Offline Queue ============ */
 async function queueOp(action, payload) {
   const op = { id: uid('q'), action: action, payload: payload, tries: 0, createdAt: Date.now() };
   await idbPut('queue', op);
@@ -388,8 +385,9 @@ function renderAuth(mode) {
         <input name="password" type="password" required minlength="6">
         <button type="submit" class="btn" style="margin-top:14px">${mode === 'login' ? t('login') : t('register')}</button>
       </form>
+      ${mode === 'login' ? `<p style="margin-top:10px;text-align:center;font-size:13px"><a href="#" id="forgotLink" style="color:var(--primary)">${t('forgotPw')}</a></p>` : ''}
       <p style="margin-top:14px;font-size:12px;text-align:center;color:var(--mute)">
-        ${navigator.onLine ? '✅ ' + (cfg.lang === 'en' ? 'Online — ready' : 'অনলাইন — প্রস্তুত') : '📴 ' + (cfg.lang === 'en' ? 'Offline — connect once' : 'অফলাইন — একবার অনলাইনে যান')}
+        ${navigator.onLine ? '✅ ' + (cfg.lang === 'en' ? 'Online' : 'অনলাইন') : '📴 ' + (cfg.lang === 'en' ? 'Offline' : 'অফলাইন')}
       </p>
     </div>
   </div>`;
@@ -413,13 +411,24 @@ function renderAuth(mode) {
         toast(t('welcome') + ' ' + r.user.username, 'ok');
         await boot();
       } else {
-        toast(cfg.lang === 'en' ? 'Registered! Wait for approval' : 'রেজিস্টার্ড! অনুমোদনের অপেক্ষা', 'ok', 4000);
+        toast('Registered! Wait for approval', 'ok', 4000);
         renderAuth('login');
       }
     } catch (x) {
       toast(x.message || 'Error', 'err', 4000);
       btn.disabled = false;
     }
+  };
+  const fl = $('forgotLink');
+  if (fl) fl.onclick = function (e) {
+    e.preventDefault();
+    const email = prompt('Email:');
+    if (!email) return;
+    const newPwd = prompt('New password (6+ chars):');
+    if (!newPwd || newPwd.length < 6) return toast('Password too short', 'err');
+    api('auth.resetPassword', { email: email, newPassword: newPwd })
+      .then(() => toast('Password reset OK! Login now.', 'ok', 4000))
+      .catch(err => toast(err.message, 'err'));
   };
 }
 
@@ -435,7 +444,7 @@ async function boot() {
         S.shopId = S.shops[0].id;
         localStorage.setItem('shopId', S.shopId);
       }
-    } catch(e) { console.warn('Boot:', e); }
+    } catch (e) { console.warn('Boot:', e); }
   }
   await refresh();
   renderApp();
@@ -484,7 +493,6 @@ function renderApp() {
       <button class="ib" data-act="menu">${ico('menu')}</button>
     </div>
   </header>
-
   <div class="drawer" id="drawer">
     <div class="bg" data-act="closemenu"></div>
     <div class="panel">
@@ -495,15 +503,12 @@ function renderApp() {
       <div class="menu">
         ${menu.map(m => `<button class="mi" data-page="${m.k}">${ico(m.i)}<span>${m.l}</span></button>`).join('')}
         <hr style="border:0;border-top:1px solid var(--line);margin:8px 0">
-        <button class="mi" data-act="install">${ico('download')}<span>${t('installApp')}</span></button>
         <button class="mi" data-act="sync">${ico('refresh')}<span>${t('syncSuccess')}</span></button>
         <button class="mi danger" data-act="logout">${ico('logout')}<span>${t('logout')}</span></button>
       </div>
     </div>
   </div>
-
   <main class="main" id="main"></main>
-
   <nav class="bnav">
     <button data-page="dashboard" class="${S.page === 'dashboard' ? 'on' : ''}">${ico('home')}<span>${t('dashboard')}</span></button>
     <button data-page="sales" class="${S.page === 'sales' ? 'on' : ''}">${ico('cart')}<span>${t('sales')}</span></button>
@@ -511,7 +516,6 @@ function renderApp() {
     <button data-page="expenses" class="${S.page === 'expenses' ? 'on' : ''}">${ico('wallet')}<span>${t('expenses')}</span></button>
     <button data-act="menu">${ico('menu')}<span>${t('settings')}</span></button>
   </nav>`;
-
   updateBadge();
   renderPage();
 }
@@ -554,9 +558,6 @@ document.addEventListener('click', async e => {
     return;
   }
   if (act === 'sync') { await syncNow(); return; }
-  if (act === 'install') {
-    toast('Chrome → Menu → Add to Home screen', 'info', 4000);
-  }
 });
 
 /* ============ PAGE: Dashboard ============ */
@@ -567,7 +568,6 @@ function pageDash() {
   const yKey = dayKey(new Date(Date.now() - 864e5));
   const mKey = todayKey.slice(0, 7);
   const y2Key = todayKey.slice(0, 4);
-
   const sum = (a, k) => a.reduce((n, x) => n + Number(x[k] || 0), 0);
   const inDay = (l, k) => l.filter(x => dayKey(x.createdAt) === k);
   const inMonth = l => l.filter(x => dayKey(x.createdAt).startsWith(mKey));
@@ -579,7 +579,6 @@ function pageDash() {
     mobile: sum(l.filter(s => s.method === 'mobile'), 'total'),
     cogs: sum(l, 'cost')
   });
-
   const tS = inDay(sales, todayKey);
   const tE = sum(inDay(exp, todayKey), 'amount');
   const tc = calc(tS);
@@ -616,43 +615,34 @@ function pageDash() {
   <div class="card">
     <h2>${ico('cart')} ${t('recentSales')}</h2>
     ${sales.slice(0, 5).map(s => `<div class="li"><div class="lm"><b>${esc(s.invoiceNo || '')}</b><small>${esc(s.customerName || t('cash'))} · ${fmtDate(s.createdAt)}</small></div><div class="lv">${tk(s.total)}</div></div>`).join('') || `<div class="empty">${t('noData')}</div>`}
-  </div>
-  ${low.length ? `<div class="card"><h2>${ico('alert')} ${t('lowStock')} (${low.length})</h2>${low.map(p => `<div class="li"><div class="lm"><b>${esc(p.name)}</b></div><div class="lv" style="color:var(--warn)">${p.stock || 0}</div></div>`).join('')}</div>` : ''}`;
+  </div>`;
 }
 
 /* ============ PAGE: Sales ============ */
 function pageSales() {
   const products = S.data.products || [];
   const customers = S.data.customers || [];
-
   $('main').innerHTML = `
   <div class="card">
     <h2>${ico('cart')} ${t('newSale')}</h2>
     <label>${t('product')}</label>
     <select id="sPid">${products.filter(p => Number(p.stock || 0) > 0).map(p => `<option value="${p.id}">${esc(p.name)} · ${tk(p.sellPrice)} · ${p.stock || 0}</option>`).join('') || `<option value="">${t('noData')}</option>`}</select>
-    <label>${t('qty')}</label>
-    <input id="sQty" type="number" value="1" min="1">
+    <label>${t('qty')}</label><input id="sQty" type="number" value="1" min="1">
     <button class="btn" id="sAdd" style="margin-top:10px">${ico('plus')} ${t('addToCart')}</button>
     <div id="cartView" style="margin-top:12px"></div>
     <hr style="margin:14px 0;border:0;border-top:1px solid var(--line)">
     <label>${t('customerName')}</label>
     <input id="sCust" list="dl-c" placeholder="${t('name')}">
     <datalist id="dl-c">${customers.map(c => `<option value="${esc(c.name)}">`).join('')}</datalist>
-    <label>${t('mobileNo')}</label>
-    <input id="sPhone" type="tel">
+    <label>${t('mobileNo')}</label><input id="sPhone" type="tel">
     <label>${t('method')}</label>
     <select id="sMethod">
       <option value="cash">${t('payCash')}</option>
       <option value="credit">${t('payCredit')}</option>
       <option value="mobile">${t('payMobile')}</option>
     </select>
-    <label>${t('discount')} (৳)</label>
-    <input id="sDisc" type="number" value="0" min="0">
+    <label>${t('discount')} (৳)</label><input id="sDisc" type="number" value="0" min="0">
     <button class="btn ok" id="sDone" style="margin-top:12px">${ico('check')} ${t('completeSale')}</button>
-  </div>
-  <div class="card">
-    <h2>${ico('sheet')} ${t('recentSales')}</h2>
-    ${(S.data.sales || []).slice(0, 10).map(s => `<div class="li"><div class="lm"><b>${esc(s.invoiceNo || '')}</b><small>${esc(s.customerName || t('cash'))} · ${fmtDate(s.createdAt)}</small></div><div class="lv">${tk(s.total)}</div></div>`).join('') || `<div class="empty">${t('noData')}</div>`}
   </div>`;
 
   const cart = S.cart;
@@ -663,7 +653,6 @@ function pageSales() {
       : `<div class="empty">${t('cartEmpty')}</div>`;
   }
   renderCart();
-
   $('sAdd').onclick = () => {
     const p = products.find(x => x.id === $('sPid').value);
     const qty = Number($('sQty').value);
@@ -698,7 +687,6 @@ function pageSales() {
     const invoiceNo = 'INV-' + dayKey(new Date()).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
     const saleId = uid('S');
     const now = new Date().toISOString();
-
     const sale = {
       id: saleId, invoiceNo: invoiceNo,
       customerName: custName, customerPhone: phone,
@@ -737,13 +725,11 @@ function pageSales() {
         items: JSON.parse(sale.itemsJson), createdAt: now
       });
       renderPage();
-    } catch (e) {
-      toast('Save failed: ' + e.message, 'err');
-    }
+    } catch (e) { toast('Save failed: ' + e.message, 'err'); }
   };
 }
 
-/* ============ Other Pages (concise) ============ */
+/* ============ Other Pages ============ */
 function pagePur() {
   const products = S.data.products || [];
   const suppliers = S.data.suppliers || [];
@@ -758,7 +744,6 @@ function pagePur() {
     <label>${t('paid')}</label><input id="pPaid" type="number" value="0" min="0">
     <button class="btn ok" id="pSave" style="margin-top:12px">${ico('check')} ${t('save')}</button>
   </div>`;
-
   $('pSave').onclick = async () => {
     const sup = $('pSup').value.trim();
     const pid = $('pPid').value;
@@ -773,7 +758,6 @@ function pagePur() {
     const invNo = 'PUR-' + dayKey(new Date()).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
     const pid2 = uid('PU');
     const now = new Date().toISOString();
-
     await idbPut('purchases', { id: pid2, invoiceNo: invNo, supplierName: sup, subtotal: sub, paid: paid, due: due, method: 'cash', itemsJson: JSON.stringify([{ productId: pid, name: p.name, qty: qty, price: cost }]), createdBy: S.user.id, createdAt: now });
     await idbPut('products', Object.assign({}, p, { stock: Number(p.stock || 0) + qty, costPrice: cost }));
     let s = suppliers.find(x => x.name === sup);
@@ -805,7 +789,6 @@ function pageStock() {
     <input id="nSearch" placeholder="${t('search')}">
     <div id="nList">${products.map(p => `<div class="li"><div class="lm"><b>${esc(p.name)}</b><small>${tk(p.sellPrice)} ${p.barcode ? '· ' + esc(p.barcode) : ''}</small></div><div class="lv">${p.stock || 0}</div></div>`).join('') || `<div class="empty">${t('noData')}</div>`}</div>
   </div>`;
-
   $('nSearch').oninput = e => {
     const q = e.target.value.toLowerCase();
     $('nList').innerHTML = products.filter(p => (p.name || '').toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q))
@@ -1044,8 +1027,7 @@ function pageCalc() {
       else if (ops.includes(d) && S.calc.expr && ops.includes(S.calc.expr.slice(-1))) {
         S.calc.expr = S.calc.expr.slice(0, -1) + d;
         S.calc.result = evalExpr(S.calc.expr) || '0';
-      }
-      else { S.calc.expr += d; S.calc.result = evalExpr(S.calc.expr) || '0'; }
+      } else { S.calc.expr += d; S.calc.result = evalExpr(S.calc.expr) || '0'; }
       render();
     };
   });
@@ -1108,7 +1090,6 @@ function pageSet() {
       <button class="btn ${cfg.dark ? '' : 'ghost'}" data-th="dark">${t('darkMode')}</button>
     </div>
   </div>`;
-
   $('stSave').onclick = async () => {
     cfg.shopName = $('stShop').value.trim() || 'Smart Shop';
     cfg.shopAddress = $('stAddr').value.trim();
@@ -1116,7 +1097,7 @@ function pageSet() {
     cfg.cashOpening = Number($('stCash').value || 0);
     saveCfg();
     if (S.shopId && navigator.onLine) {
-      try { await api('shops.save', { id: S.shopId, name: cfg.shopName, address: cfg.shopAddress, phone: cfg.shopPhone, receiptFooter: cfg.receiptFooter || 'ধন্যবাদ!' }); } catch(_){}
+      try { await api('shops.save', { id: S.shopId, name: cfg.shopName, address: cfg.shopAddress, phone: cfg.shopPhone, receiptFooter: 'ধন্যবাদ!' }); } catch(_){}
     }
     toast(t('save') + ' ✓', 'ok');
     renderApp();
